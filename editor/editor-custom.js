@@ -2,7 +2,7 @@
 (function(){try{
 var d=document.documentElement;if(d.classList.contains('ak-ready'))return;
 var B='https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@26327797ba2828ebd5295f2cbb5acff3ee9971db/ak-bundle.js';
-var CAP=1500,done=0,loadedAt=0,seenAt=0,failed=0,iv,obs,now=function(){return window.performance&&performance.now?performance.now():Date.now()};
+var CAP=900,done=0,loadedAt=0,seenAt=0,failed=0,iv,obs,now=function(){return window.performance&&performance.now?performance.now():Date.now()};
 var b=document.body;
 function ready(){if(done)return;done=1;try{d.classList.add('ak-ready')}catch(e){}try{var s=document.getElementById('ak-precloak');if(s&&s.parentNode)s.parentNode.removeChild(s)}catch(e){}try{obs&&obs.disconnect()}catch(e){}try{clearInterval(iv)}catch(e){}}
 window.__akReady=ready;
@@ -20,13 +20,13 @@ s.textContent='html:not(.ak-ready):not(#ak-q){background:'+bg+'!important}';
 /* بدء تنزيل الحزمة من أول لحظة (preload) بدل انتظار بقية المحرر */
 try{var l=document.createElement('link');l.rel='preload';l.as='script';l.href=B;(document.head||d).appendChild(l)}catch(e){}
 /* علامات تركيب العالم/القسم على html: كل تغيير يعيد عدّ 250ms عشان ما نكشف بين تبديلين */
-var RX=/(^|\s)(ak-worlds-on|ak-flow-on|ak-szdup|akw-[a-z]+)(\s|$)/;
-try{obs=new MutationObserver(function(){if(RX.test(d.className))seenAt=now()});obs.observe(d,{attributes:true,attributeFilter:['class']})}catch(e){}
-if(RX.test(d.className))seenAt=now();
+var RX=/(^|\s)(ak-worlds-on|ak-flow-on|ak-szdup|akw-[a-z]+)(?=\s|$)/g,sig='';function mk(){var m=d.className.match(RX);return m?m.map(function(x){return x.trim()}).sort().join(','):''}
+try{obs=new MutationObserver(function(){var g=mk();if(g&&g!==sig){sig=g;seenAt=now()}});obs.observe(d,{attributes:true,attributeFilter:['class']})}catch(e){}
+sig=mk();if(sig)seenAt=now();
 iv=setInterval(function(){var t=now();
 if(failed||t>=CAP)return ready();
 if(seenAt&&t-seenAt>=250)return ready();
-if(loadedAt&&!seenAt&&t-loadedAt>=450)return ready()},50);
+if(loadedAt&&!seenAt&&t-loadedAt>=150)return ready()},50);
 window.addEventListener('pageshow',function(e){if(e.persisted)ready()});
 }catch(e){try{document.documentElement.classList.add('ak-ready')}catch(x){}}})();
 /* الجولة 16: بطاقة الثيم تشتغل أحياناً قبل ترجمات سلة (خطأ ar.trans في الكونسول)، فتنتظرها */
