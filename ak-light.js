@@ -119,7 +119,7 @@
       + B + ' #main-content .btn-tab{background:var(--l-surf2)!important;background-image:none!important;border:1px solid var(--l-line2)!important;color:var(--l-fg)!important}'
       + B + ' #main-content .btn-tab :is(span,i,b){color:var(--l-fg)!important}'
       // زر «تواصل معنا على الواتساب» في السلة: أخضر أغمق عشان الكلام الأبيض ينقرأ (كان 2:1)
-      + B + ' #ak-wa-cart a{background:#128C4A!important}' + B + ' #ak-wa-cart a *{color:#FFFFFF!important}';
+      + B + ' #ak-wa-cart a{background:#0F7A41!important}' + B + ' #ak-wa-cart a *{color:#FFFFFF!important}';
     var st = document.createElement('style'); st.id = 'ak-light-css'; st.textContent = css;
     var put = function () { (document.head || document.documentElement).appendChild(st); };
     put();

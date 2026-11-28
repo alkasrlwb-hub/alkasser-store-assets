@@ -356,7 +356,7 @@ var d = document.createElement('div'); d.id = 'ak-ship';
 d.setAttribute('style', 'margin:14px 0 16px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#0B2350,#06101F);border:2px solid #22D3EE;box-shadow:0 0 22px rgba(34,211,238,.25);color:#fff;text-align:start');
 d.innerHTML = '<div style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;line-height:1.4"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg><span>توصيل <span style="color:#FACC15">مجاني</span> من ALKASSER LOOB لكل المملكة</span></div>' +
 row('الرياض', 'توصيل وتركيب مجاني · خلال 30 ساعة') + row('جدة والدمام والخبر والظهران', 'توصيل مجاني · من 3 إلى 5 أيام عمل') + row('باقي المدن', 'شحن مجاني مع أرامكس · من 2 إلى 7 أيام') +
-'<div style="margin-top:10px;font-size:14px;line-height:1.6;font-weight:700;color:#FACC15">' + (akPrice() >= 2000 ? '🎁 هذي الطاولة يشملها التركيب المجاني في جدة والدمام والخبر والظهران' : '🎁 التركيب مجاني في جدة والدمام والخبر والظهران إذا وصل طلبك 2000 ريال أو أكثر بعد الخصم، أو تقدر تختار التركيب بـ 199 ريال في صفحة الدفع') + '</div>';
+'<div style="margin-top:10px;font-size:14px;line-height:1.6;font-weight:700;color:#FACC15">' + (akPrice() >= 2000 ? '🎁 هذي الطاولة يشملها التركيب المجاني في جدة والدمام والخبر والظهران' : '🎁 التركيب مجاني في جدة والدمام والخبر والظهران إذا وصل طلبك 2000 ريال أو أكثر بعد الخصم، أو تقدر تختار التركيب بـ 150 ريال في صفحة الدفع') + '</div>';
 an.parentNode.insertBefore(d, an);
 } catch (e) {}
 };
