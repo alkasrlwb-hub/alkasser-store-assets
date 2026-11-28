@@ -13,7 +13,7 @@ var w='tables',p='';try{p=decodeURIComponent(location.pathname)}catch(e){}
 try{w=localStorage.getItem('ak-world')||'tables'}catch(e){}
 if(/\/c(726194163|1499711730|85325564|778074738|1679231858)(\D|$)/.test(p))w='moto';
 else if(/\/c\d+(\D|$)/.test(p))w='tables';
-var bg=w==='moto'?(/\/c\d+(\D|$)/.test(p)?'#06101F':'#0D0E10'):'#F4F7FB';
+var isIdx=!!(b&&/(^|\s)index(\s|$)/.test(b.className));var bg=w==='moto'?(isIdx?'#0D0E10':'#06101F'):'#F4F7FB';
 var s=document.createElement('style');s.id='ak-precloak';
 s.textContent='html:not(.ak-ready):not(#ak-q){background:'+bg+'!important}';
 (document.head||d).appendChild(s);
