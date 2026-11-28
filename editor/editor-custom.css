@@ -1,3 +1,7 @@
+/* الجولة 20: غطاء ضد وميض الثيم الأصلي (بيج ثم العوالم). يخفي body في الرئيسية/الأقسام/المنتج/السلة لين يجهز الـbundle (editor-custom.js يضيف html.ak-ready). مهلة 1.5 ثانية بالـCSS نفسه (animation) فتنكشف الصفحة حتى لو JS معطّل أو انحجبت الحزمة. صفحات السياسات والمدونة وغيرها ما تتأثر. visibility مو display فما يتغير التخطيط ولا #parent-loader */
+@keyframes ak-cloak-release{to{visibility:visible}}
+html:not(.ak-ready) body:is(.index,.cart,.product-single,.product-index){visibility:hidden;animation:ak-cloak-release 0s linear 1.5s forwards}
+html:not(.ak-ready):has(body:is(.index,.cart,.product-single,.product-index)){background:#F4F7FB!important}
 /* ALKASSER LOOB — ليل ونهار */
 :root{--ak-cream:#FFF6E6;--ak-cream2:#FFEBC7;--ak-navy:#0E2A47;--ak-navy2:#16406B;--ak-yellow:#FFC93C;--ak-coral:#FF6B5B;--ak-shadow:0 8px 24px rgba(14,42,71,.10)}
 html,body,.app-inner,#main-content{background:var(--ak-cream)!important;color:var(--ak-navy)!important}
