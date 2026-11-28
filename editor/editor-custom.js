@@ -479,11 +479,35 @@ el.id = 'ak-wa'; box.parentNode.insertBefore(el, afterBox ? box.nextSibling : bo
 if (b.classList.contains('cart') && !document.getElementById('ak-wa-cart')) {
 var sw = document.querySelector('.cart-submit-wrap'); if (!sw || !sw.parentNode) return;
 var cw = 'tables'; try { cw = localStorage.getItem('ak-world') || 'tables'; } catch (e3) {}
+// الجولة 19: سلة ما تعطينا مدينة الضيف (salla.config.user بدون عنوان، والسلة بدون عنوان شحن قبل صفحة الدفع)، فنسأل العميل ونحفظ جوابه
+var CK = 'ak-city', COV = { riyadh: 1, jeddah: 1, dammam: 1, qassim: 1 }, CN = [['riyadh', 'الرياض'], ['jeddah', 'جدة'], ['dammam', 'الدمام (يشمل الخبر والظهران)'], ['qassim', 'القصيم'], ['other', 'مدينة ثانية']];
+var cityMem = '';
+var cityGet = function () { try { return localStorage.getItem(CK) || cityMem; } catch (e4) { return cityMem; } };
+var citySet = function (v) { cityMem = v; try { if (v) localStorage.setItem(CK, v); else localStorage.removeItem(CK); } catch (e5) {} };
 var n = document.createElement('div'); n.id = 'ak-wa-cart';
-n.setAttribute('style', 'margin:0 0 14px;padding:12px 14px;border-radius:12px;background:#ECFDF5;border:2px solid #25D366;color:#065F46;font-weight:700;font-size:15px;line-height:1.6;text-align:start');
-n.textContent = 'قبل ما تكمل الطلب: تواصل معنا عشان نتأكد من موعد التوصيل لمدينتك';
-var c = waBtn(waNum(cw), 'السلام عليكم، عندي طلب في السلة وودي أتأكد من موعد التوصيل.\nمدينتي: ', 'تواصل معنا على الواتساب', '');
+var paintCart = function () {
+var ct = cityGet(), ok = !!COV[ct];
+n.setAttribute('data-city', ct || ''); n.setAttribute('data-covered', ok ? '1' : '0');
+n.setAttribute('style', 'margin:0 0 14px;padding:12px 14px;border-radius:12px;background:#ECFDF5;border:' + (ok ? '1px solid #86EFAC' : '2px solid #25D366') + ';color:#065F46;font-weight:700;font-size:15px;line-height:1.6;text-align:start');
+n.textContent = '';
+var t = document.createElement('div');
+t.textContent = ok ? 'شحنك مغطى ✓' : 'قبل ما تأكد الطلب تواصل مع فريقنا عشان يأكد لك الشحن';
+n.appendChild(t);
+var row = document.createElement('div'); row.setAttribute('style', 'margin:10px 0 0;display:flex;flex-direction:column;gap:6px');
+var lb = document.createElement('label'); lb.setAttribute('for', 'ak-city-sel'); lb.setAttribute('style', 'font-size:14px;font-weight:700;color:#065F46;margin:0'); lb.textContent = ok ? 'مدينتك' : 'وين مدينتك؟';
+var sl = document.createElement('select'); sl.id = 'ak-city-sel';
+sl.setAttribute('style', 'width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid #065F46;background:#fff;color:#0B1A33;font-size:16px;font-weight:700;text-align:start');
+var o0 = document.createElement('option'); o0.value = ''; o0.textContent = 'اختر مدينتك'; sl.appendChild(o0);
+for (var i = 0; i < CN.length; i++) { var op = document.createElement('option'); op.value = CN[i][0]; op.textContent = CN[i][1]; sl.appendChild(op); }
+sl.value = ct || '';
+sl.addEventListener('change', function () { citySet(sl.value); paintCart(); var s2 = document.getElementById('ak-city-sel'); if (s2) s2.focus(); });
+row.appendChild(lb); row.appendChild(sl); n.appendChild(row);
+if (!ok) {
+var c = waBtn(waNum(cw), 'السلام عليكم، عندي طلب في السلة وودي أتأكد من الشحن لمدينتي.\nمدينتي: ', 'تواصل معنا على الواتساب', '');
 c.style.margin = '10px 0 0'; n.appendChild(c);
+}
+};
+paintCart();
 sw.parentNode.insertBefore(n, sw);
 }
 } catch (e) {}
