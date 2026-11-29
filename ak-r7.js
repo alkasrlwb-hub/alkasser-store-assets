@@ -189,7 +189,7 @@
         var chip = D.querySelector('#ak-flow .akf-chip[data-i="' + secs[k].getAttribute('data-i') + '"]'); if (chip) chip.classList.toggle('akr-empty', !!empty);
       }
       var n = visN();
-      var nEl = D.querySelector('#akr-tools .akr-n'); if (nEl) nEl.textContent = n ? n + ' منتج' : 'ما فيه منتجات بهالاختيار';
+      var nEl = D.querySelector('#akr-tools .akr-n'); if (nEl) nEl.textContent = n ? (n === 1 ? 'منتج واحد' : n === 2 ? 'منتجان' : n <= 10 ? n + ' منتجات' : n + ' منتج') : 'ما فيه منتجات بهالاختيار';
       vis = n; return vis;
     };
     var row = function (label, items, key, on) {

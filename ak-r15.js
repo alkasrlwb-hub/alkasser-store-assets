@@ -48,7 +48,7 @@
         if (c.closest('[data-akcm]') || (a && rx && rx.test(a.getAttribute('href') || ''))) cm++; else real++;
       }
       var nEl = D.querySelector('#akr-tools .akr-n');
-      if (nEl && window.__AK_VISN__) { var n = window.__AK_VISN__(), t = n ? n + ' منتج' : 'ما فيه منتجات بهالاختيار'; if (nEl.textContent !== t) nEl.textContent = t; }
+      if (nEl && window.__AK_VISN__) { var n = window.__AK_VISN__(), t = n ? (n === 1 ? 'منتج واحد' : n === 2 ? 'منتجان' : n <= 10 ? n + ' منتجات' : n + ' منتج') : 'ما فيه منتجات بهالاختيار'; if (nEl.textContent !== t) nEl.textContent = t; }
       // الجولة 16: العنوان يتبع اللي يشوفه العميل: بعد الفلترة (المقاس/السعر) وبعد إخفاء الأثاث والعوالم الثانية في البحث (ak-r16.js)
       var vis = window.__AK_VISN__ ? window.__AK_VISN__() : real;
       // الجولة 17: صفحة البحث دايم نعرض عدد الظاهر بعد ما تخلص الصفحات (نتايج عالم ثاني كانت تبقى «أكثر من 15» مع 19 منتج)
