@@ -1,7 +1,7 @@
 /* الجولة 20: غطاء ضد وميض الثيم الأصلي. الـCSS (editor-custom.css) يخفي body في الرئيسية/القسم/المنتج/السلة لين يجهز الـbundle، وهنا نكشفه (html.ak-ready) بعد تركيب العالم أو فشل التحميل. أقصى مهلة 1.5 ثانية من بداية التنقل، وفي الـCSS مهلة مستقلة تكشف الصفحة حتى لو ما اشتغل هذا الكود إطلاقاً */
 (function(){try{
 var d=document.documentElement;if(d.classList.contains('ak-ready'))return;
-var B='https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@26327797ba2828ebd5295f2cbb5acff3ee9971db/ak-bundle.js';
+var B='https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@dce40ec7dcd5acea7b90e9cbcfa36ce53236ae9d/ak-bundle.js';
 var CAP=900,done=0,loadedAt=0,seenAt=0,failed=0,iv,obs,now=function(){return window.performance&&performance.now?performance.now():Date.now()};
 var b=document.body;
 function ready(){if(done)return;done=1;try{d.classList.add('ak-ready')}catch(e){}try{var s=document.getElementById('ak-precloak');if(s&&s.parentNode)s.parentNode.removeChild(s)}catch(e){}try{obs&&obs.disconnect()}catch(e){}try{clearInterval(iv)}catch(e){}}
@@ -157,7 +157,7 @@ window.AK_WORLDS_CONFIG.data.m_whatsapp = window.AK_WORLDS_CONFIG.WA.moto;
 // مقارنة طاولات 4 في 1 (قسم 4 في 1 + صفحات الطاولات الثلاث). أي نص في ak-q4compare.js يتغير من هنا بنفس الاسم: title, lead, common, rows, diff, notes
 window.AK_WORLDS_CONFIG.q4cmp = { on: true };
 // الجولة 8: ملف واحد ak-bundle.js = المحرك + catflow + light + r7 + q4compare (+ r9 من الجولة 9 + r10 من الجولة 10 + r11 من الجولة 11 + r12 من الجولة 12 + r13 من الجولة 13 + r14 من الجولة 14) (بدل 5 طلبات). المصدر في المستودع، ويتبنى بـ tools/bundle.mjs
-try { var akb = document.createElement('script'); akb.src = 'https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@26327797ba2828ebd5295f2cbb5acff3ee9971db/ak-bundle.js'; akb.async = true; akb.onload = function () { try { window.__akLoad && window.__akLoad(1); } catch (e) {} }; akb.onerror = function () { try { window.__akLoad && window.__akLoad(0); } catch (e) {} }; (document.head || document.documentElement).appendChild(akb); } catch (e) {}
+try { var akb = document.createElement('script'); akb.src = 'https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@dce40ec7dcd5acea7b90e9cbcfa36ce53236ae9d/ak-bundle.js'; akb.async = true; akb.onload = function () { try { window.__akLoad && window.__akLoad(1); } catch (e) {} }; akb.onerror = function () { try { window.__akLoad && window.__akLoad(0); } catch (e) {} }; (document.head || document.documentElement).appendChild(akb); } catch (e) {}
 // مؤقتًا: إخفاء أقسام القائمة غير المعروضة (الطاولات والمراجيح والسكوترات فقط)
 var HIDE = ['أثاث منزلي - مكتبي', 'سيارات الأطفال', 'المدونة', 'أجهزة رياضية ولياقة', 'زحاليق', 'طاولات وكراسي الطعام', 'الديكور وأشجار الزينة'];
 // نفس الأقسام بالرقم (تشمل الأقسام الفرعية و«عرض الكل») + المدونة
@@ -1330,7 +1330,9 @@ P + '#main-content h1:not(.product-title){font-size:20px!important;line-height:1
 '@media(min-width:1024px){' + P + '#main-content h1:not(.product-title){font-size:26px!important}' + P + '#main-content h1 .ak-h1tail{display:block}}' +
 '.ak-h1tail{white-space:nowrap}.ak-h1tail::before{content:"| "}@media(min-width:1024px){.ak-h1tail::before{content:none}}' +
 // شريط الشراء: «اشترِ الآن» لون صافي، زر السلة حدود بلون العالم، «إضافة ملاحظة» بألوان العالم (§8-ب-5)
-'html[data-ak-bar] body.product-single .navbar-details{display:none!important}' +
+'html[data-ak-bar] body.product-single.product-single .navbar-details{display:block!important;background:transparent!important;border:0!important;box-shadow:none!important;position:static!important;padding:0!important}' +
+'html[data-ak-bar] body.product-single .navbar-details :is(.btns,.total-price,.img,h1.product-title){display:none!important}' +
+'html[data-ak-bar] body.product-single .navbar-details .sticky-product-bar__quantity{flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding:6px 0 10px}' +
 P + '.navbar-details{background:var(--akp-bar)!important;border-top:1px solid var(--akp-line)!important;box-shadow:0 -6px 18px rgba(0,0,0,.35)!important}' +
 P + ':is(.sticky-product-bar,.navbar-details) salla-button.s-button-wrap{background:transparent!important;background-image:none!important}' +
 P + ':is(.sticky-product-bar,.navbar-details) salla-mini-checkout-widget{background:var(--akp-acc)!important;background-image:none!important;border-radius:12px!important}' +
@@ -1419,3 +1421,11 @@ var start = function () { if (document.body) { mo.observe(document.body, { child
 if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 } catch (e) {}
 })();
+;(function(){try{
+// الجولة 25: إجمالي صندوق الشراء يتأخر خطوة بعد +/- (سلة تحسب السعر قبل ما تتحدّث الكمية). نعيد حدث change بعد ما تستقر الكمية فيتحدّث الإجمالي.
+document.addEventListener('click',function(e){
+var b=e.target&&e.target.closest&&e.target.closest('salla-quantity-input .s-quantity-input-increase-button,salla-quantity-input .s-quantity-input-decrease-button');
+if(!b)return;var i=b.closest('salla-quantity-input').querySelector('input');if(!i)return;
+var v0=i.value,n=0,tm=setInterval(function(){n++;if(i.value!==v0||n>30){clearInterval(tm);if(i.value!==v0)setTimeout(function(){try{i.dispatchEvent(new Event('change',{bubbles:true}));}catch(x){}},350);}},100);
+},true);
+}catch(e){}})();
