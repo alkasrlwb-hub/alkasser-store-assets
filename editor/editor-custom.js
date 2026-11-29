@@ -1445,12 +1445,18 @@ var v0=i.value,n=0,tm=setInterval(function(){n++;if(i.value!==v0||n>30){clearInt
 },true);
 }catch(e){}})();
 ;(function(){try{
-// الجولة 26+28: (1) رقم الكمية في /cart: الخانة نفسها بيضاء ورقمها كحلي في كل العوالم (ما يعتمد على العالم ولا على خلفية البطاقة). (2) عناوين «عروض المنتج» (salla-offer) مقروءة. (3) إجمالي صفحة المنتج بفاصل الآلاف فوراً (بدون وميض). الضمان: صار في warrantyFix/shipBox (akNoMotor).
+// الجولة 26+28+29: (1) رقم الكمية في /cart: الخانة نفسها بيضاء ورقمها كحلي في كل العوالم (ما يعتمد على العالم ولا على خلفية البطاقة). (2) عناوين «عروض المنتج» (salla-offer) مقروءة. (3) إجمالي صفحة المنتج بفاصل الآلاف فوراً (بدون وميض). الضمان: صار في warrantyFix/shipBox (akNoMotor).
 var st=document.createElement('style');
 st.textContent='html body:not(#ak-q1):not(#ak-q2).cart salla-quantity-input input.s-quantity-input-input{background:#FFFFFF!important;background-color:#FFFFFF!important;color:#0B1A33!important;-webkit-text-fill-color:#0B1A33!important;opacity:1!important;border-radius:8px!important;font-weight:800!important}'+
 'html body:not(#ak-o1):not(#ak-o2) salla-offer .s-offer-wrapper{background:#FEF2F2!important;background-color:#FEF2F2!important}'+
 'html body:not(#ak-o1):not(#ak-o2) salla-offer .s-offer-wrapper .s-slider-block__title :is(h2,h3,p,span){color:#0B1A33!important;-webkit-text-fill-color:#0B1A33!important}'+
-'html body:not(#ak-o1):not(#ak-o2) salla-offer .s-offer-wrapper :is(.s-offer-card-title,.s-offer-card-description){color:#0B1A33!important;-webkit-text-fill-color:#0B1A33!important}';
+'html body:not(#ak-o1):not(#ak-o2) salla-offer .s-offer-wrapper :is(.s-offer-card-title,.s-offer-card-description){color:#0B1A33!important;-webkit-text-fill-color:#0B1A33!important;opacity:1!important}'+
+// الجولة 29: كل نص داخل البطاقة البيضاء للخيارات في /cart (سؤال «في أي دور؟ وهل فيه مصعد؟» ونص المساعدة تحته) كحلي على أبيض في كل العوالم، والبطاقة نفسها بيضاء صراحةً. وعنوان العروض الفرعي بلا شفافية.
+'html body:not(#ak-o1):not(#ak-o2) salla-offer .s-offer-wrapper .s-slider-block__title :is(h2,h3,p,span){opacity:1!important}'+
+'html body:not(#ak-f1):not(#ak-f2).cart .cart-options salla-product-options{background:#FFFFFF!important;background-color:#FFFFFF!important}'+
+'html body:not(#ak-f1):not(#ak-f2).cart .cart-options salla-product-options :is(.s-product-options-option-label,.s-product-options-option-label *,small):not(.filepond--root *){color:#0B1A33!important;-webkit-text-fill-color:#0B1A33!important;opacity:1!important}'+
+'html body:not(#ak-f1):not(#ak-f2).cart .cart-options salla-product-options :is(select,textarea,input:not([type=radio]):not([type=checkbox]):not([type=file])){background-color:#FFFFFF!important;color:#0B1A33!important;-webkit-text-fill-color:#0B1A33!important;opacity:1!important}'+
+'html body:not(#ak-f1):not(#ak-f2).cart .cart-options salla-product-options :is(textarea,input)::placeholder{color:#4B5563!important;-webkit-text-fill-color:#4B5563!important;opacity:1!important}';
 (document.head||document.documentElement).appendChild(st);
 var AR=/[\u0660-\u0669\u06F0-\u06F9]/g,arn=function(c){var k=c.charCodeAt(0);return String(k>=0x06F0?k-0x06F0:k-0x0660);};
 var fmtNode=function(n){if(!n||n.nodeType!==3)return;var v0=n.nodeValue;if(!v0)return;var v=AR.test(v0)?v0.replace(AR,arn).replace(/\u066C/g,','):v0;AR.lastIndex=0;
