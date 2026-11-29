@@ -281,6 +281,7 @@
       for (var i = 0; i < sp.length; i++) {
         var e = sp[i];
         if (e.children.length || !/^\s*\d{2}\s*$/.test(e.textContent)) continue;
+        if (e.closest('.ak-pk__o')) continue; // «وفّر 81»: رقم الخصم لا يُخفى
         e.classList.add('akr-nonum');
         var n = e.nextSibling;
         if (n && n.nodeType === 3) n.textContent = n.textContent.replace(/^\s*[·•\-–]\s*/, '');
