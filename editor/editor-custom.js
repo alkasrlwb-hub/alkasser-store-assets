@@ -1,7 +1,7 @@
 /* الجولة 20: غطاء ضد وميض الثيم الأصلي. الـCSS (editor-custom.css) يخفي body في الرئيسية/القسم/المنتج/السلة لين يجهز الـbundle، وهنا نكشفه (html.ak-ready) بعد تركيب العالم أو فشل التحميل. أقصى مهلة 1.5 ثانية من بداية التنقل، وفي الـCSS مهلة مستقلة تكشف الصفحة حتى لو ما اشتغل هذا الكود إطلاقاً */
 (function(){try{
 var d=document.documentElement;if(d.classList.contains('ak-ready'))return;
-var B='https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@dce40ec7dcd5acea7b90e9cbcfa36ce53236ae9d/ak-bundle.js';
+var B='https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@42dd660634bd794ee22f045e9b9aaddba55caa93/ak-bundle.js';
 var CAP=900,done=0,loadedAt=0,seenAt=0,failed=0,iv,obs,now=function(){return window.performance&&performance.now?performance.now():Date.now()};
 var b=document.body;
 function ready(){if(done)return;done=1;try{d.classList.add('ak-ready')}catch(e){}try{var s=document.getElementById('ak-precloak');if(s&&s.parentNode)s.parentNode.removeChild(s)}catch(e){}try{obs&&obs.disconnect()}catch(e){}try{clearInterval(iv)}catch(e){}}
@@ -157,7 +157,7 @@ window.AK_WORLDS_CONFIG.data.m_whatsapp = window.AK_WORLDS_CONFIG.WA.moto;
 // مقارنة طاولات 4 في 1 (قسم 4 في 1 + صفحات الطاولات الثلاث). أي نص في ak-q4compare.js يتغير من هنا بنفس الاسم: title, lead, common, rows, diff, notes
 window.AK_WORLDS_CONFIG.q4cmp = { on: true };
 // الجولة 8: ملف واحد ak-bundle.js = المحرك + catflow + light + r7 + q4compare (+ r9 من الجولة 9 + r10 من الجولة 10 + r11 من الجولة 11 + r12 من الجولة 12 + r13 من الجولة 13 + r14 من الجولة 14) (بدل 5 طلبات). المصدر في المستودع، ويتبنى بـ tools/bundle.mjs
-try { var akb = document.createElement('script'); akb.src = 'https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@dce40ec7dcd5acea7b90e9cbcfa36ce53236ae9d/ak-bundle.js'; akb.async = true; akb.onload = function () { try { window.__akLoad && window.__akLoad(1); } catch (e) {} }; akb.onerror = function () { try { window.__akLoad && window.__akLoad(0); } catch (e) {} }; (document.head || document.documentElement).appendChild(akb); } catch (e) {}
+try { var akb = document.createElement('script'); akb.src = 'https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@42dd660634bd794ee22f045e9b9aaddba55caa93/ak-bundle.js'; akb.async = true; akb.onload = function () { try { window.__akLoad && window.__akLoad(1); } catch (e) {} }; akb.onerror = function () { try { window.__akLoad && window.__akLoad(0); } catch (e) {} }; (document.head || document.documentElement).appendChild(akb); } catch (e) {}
 // مؤقتًا: إخفاء أقسام القائمة غير المعروضة (الطاولات والمراجيح والسكوترات فقط)
 var HIDE = ['أثاث منزلي - مكتبي', 'سيارات الأطفال', 'المدونة', 'أجهزة رياضية ولياقة', 'زحاليق', 'طاولات وكراسي الطعام', 'الديكور وأشجار الزينة'];
 // نفس الأقسام بالرقم (تشمل الأقسام الفرعية و«عرض الكل») + المدونة
@@ -424,6 +424,19 @@ if (/كهربائ|سكوتر|تكتوك/.test(nm)) return 'e';
 if (/بنزين|\d\s*cc|سي\s*سي|بوكسر|سويد|زلزال/i.test(t[0])) return 'p';
 return /دباب/.test(nm) ? 'p' : 'e';
 };
+// الجولة 28: السكوتر اليدوي (بلا ماطور) ما ياخذ ضمان أبداً (لا شارة ولا سطر، ولا حتى عنصر مخفي)
+// الشرط: معرّف في AKNM، أو اسم فيه «يدوي/دفع بالرجل/بدون ماطور...»، أو «سكوتر أطفال» بدون أي كلمة كهرباء. أي اسم أو قسم فيه كهربائي/واط/بطارية/فولت/ماطور (بدون «بدون/بلا») أو دباب يبقى بضمانه.
+var AKNM = /\/p(1950208398)(?:[\/?#]|$)/; // 1950208398 = سكوتر أطفال عالي الجودة (يدوي بدفع الرجلين، وصفه بلا ضمان)
+var akNoMotor = function () {
+try {
+if (AKNM.test(location.pathname)) return true;
+var t = akTx(), nm = t[1], tx = t[0];
+if (/دباب|تكتوك|كهربائ|واط|بطاري|فولت|ليثيوم|بنزين/.test(nm) || /كهربائ|دبابات/.test(akBc(null))) return false;
+if (/(^|\s)(يدوي|يدوية)(\s|$)|بدفع (الرجل|الرجلين|القدم)|دفع بالرجل|بدون (ماطور|محرك|موتور)|بلا (ماطور|محرك|موتور)/.test(nm)) return true;
+if (/سكوتر/.test(nm) && /ماطور|موتور|محرك/.test(nm)) return false;
+return /سكوتر (أطفال|اطفال|للأطفال|للاطفال)/.test(nm);
+} catch (e) { return false; }
+};
 var WBADGE = { e: 'ضمان 6 أشهر على الماطور', p: 'ضمان 6 أشهر على المكينة' };
 var WSPEC = { e: '6 أشهر على الماطور، ولا يشمل سوء الاستخدام', p: '6 أشهر على المكينة، ولا يشمل سوء الاستخدام' };
 WSPEC.e = 'ضمان ' + WSPEC.e; WSPEC.p = 'ضمان ' + WSPEC.p;
@@ -453,7 +466,7 @@ body = row('الرياض', 'توصيل مجاني خلال 2–3 أيام · ا�
 // غير الطاولات: بدون 30 ساعة وبدون وعد تركيب
 // قرار المالك: أجهزة اللياقة اللي سعرها فوق 1000 ريال تركيبها مجاني في الرياض (بدون 30 ساعة)
 body = row('الرياض', 'توصيل مجاني خلال 2–3 أيام' + (kind === 'fit' && price > 1000 ? ' · تركيب مجاني' : '') + ' · الدفع عند الاستلام متاح') + row('جدة', 'توصيل مجاني خلال 3–5 أيام · الدفع عند الاستلام متاح') + row('الدمام والخبر والظهران', 'توصيل مجاني خلال 3–5 أيام · الدفع أونلاين') + row('القصيم', 'توصيل مجاني خلال 3–5 أيام · الدفع أونلاين') + OUT;
-if (kind === 'moto') body += note(WSPEC[akMotoType()]);
+if (kind === 'moto' && !akNoMotor()) body += note(WSPEC[akMotoType()]);
 } else {
 if (price >= 2000) {
 body = row('الرياض', RIY) + row('جدة', 'توصيل مجاني خلال 3–5 أيام · تركيب مجاني · الدفع عند الاستلام متاح') + row('الدمام والخبر والظهران', 'توصيل مجاني خلال 3–5 أيام · تركيب مجاني · الدفع أونلاين') + row('القصيم', 'توصيل مجاني خلال 3–5 أيام · تركيب مجاني · الدفع أونلاين') + OUT + note('التركيب المجاني في جدة والدمام والقصيم إذا كانت سلتك 2000 ريال أو أكثر بعد الخصم');
@@ -598,8 +611,10 @@ var warrantyFix = function () {
 try {
 var b = document.body; if (!b || !b.classList.contains('product-single')) return;
 var kind = akKind(), rows = document.querySelectorAll('.s-metadata-row'), i, k, v;
-if (kind !== 'moto') {
+var nm0 = kind === 'moto' && akNoMotor();
+if (kind !== 'moto' || nm0) {
 for (i = 0; i < rows.length; i++) { k = rows[i].querySelector('.s-metadata-row-name'); if (k && /ضمان/.test(k.textContent) && !rows[i].classList.contains('ak-menu-off')) rows[i].classList.add('ak-menu-off'); }
+if (nm0) { var rb0 = document.querySelectorAll('.ribbon'); for (i = 0; i < rb0.length; i++) if (/ضمان/.test(rb0[i].textContent) && !rb0[i].classList.contains('ak-menu-off')) rb0[i].classList.add('ak-menu-off'); var bd0 = document.getElementById('ak-wbadge'); if (bd0) bd0.remove(); }
 return;
 }
 var t = akMotoType();
@@ -1430,24 +1445,22 @@ var v0=i.value,n=0,tm=setInterval(function(){n++;if(i.value!==v0||n>30){clearInt
 },true);
 }catch(e){}})();
 ;(function(){try{
-// الجولة 26: (1) رقم الكمية في /cart بلون داكن (كان أبيض على بطاقة بيضاء). (2) إجمالي صفحة المنتج يحتفظ بفاصل الآلاف بعد +/-. (3) سكوتر الأطفال اليدوي (بلا ماطور) بلا شارة/سطر ضمان.
+// الجولة 26+28: (1) رقم الكمية في /cart: الخانة نفسها بيضاء ورقمها كحلي في كل العوالم (ما يعتمد على العالم ولا على خلفية البطاقة). (2) عناوين «عروض المنتج» (salla-offer) مقروءة. (3) إجمالي صفحة المنتج بفاصل الآلاف فوراً (بدون وميض). الضمان: صار في warrantyFix/shipBox (akNoMotor).
 var st=document.createElement('style');
-st.textContent='html body.cart salla-quantity-input input.s-quantity-input-input{color:#0B1A33!important;-webkit-text-fill-color:#0B1A33!important}html.ak-nomotor #ak-wbadge{display:none!important}html[data-akpw="moto"] body.cart salla-quantity-input input.s-quantity-input-input{color:#F2F5FA!important;-webkit-text-fill-color:#F2F5FA!important}';
+st.textContent='html body:not(#ak-q1):not(#ak-q2).cart salla-quantity-input input.s-quantity-input-input{background:#FFFFFF!important;background-color:#FFFFFF!important;color:#0B1A33!important;-webkit-text-fill-color:#0B1A33!important;opacity:1!important;border-radius:8px!important;font-weight:800!important}'+
+'html body:not(#ak-o1):not(#ak-o2) salla-offer .s-offer-wrapper{background:#FEF2F2!important;background-color:#FEF2F2!important}'+
+'html body:not(#ak-o1):not(#ak-o2) salla-offer .s-offer-wrapper .s-slider-block__title :is(h2,h3,p,span){color:#0B1A33!important;-webkit-text-fill-color:#0B1A33!important}'+
+'html body:not(#ak-o1):not(#ak-o2) salla-offer .s-offer-wrapper :is(.s-offer-card-title,.s-offer-card-description){color:#0B1A33!important;-webkit-text-fill-color:#0B1A33!important}';
 (document.head||document.documentElement).appendChild(st);
-var NOMOTOR=/\/p1950208398(?:[\/?#]|$)/;
-var fmt=function(){try{
-var H=document.documentElement;
-if(NOMOTOR.test(location.pathname)){H.classList.add('ak-nomotor');
-var bd=document.getElementById('ak-wbadge');if(bd)bd.remove();
-var ns=document.querySelectorAll('#ak-ship div');for(var j=0;j<ns.length;j++)if(/^\s*ضمان\s*6\s*أشهر/.test(ns[j].textContent)&&ns[j].children.length===0)ns[j].style.display='none';
-var rb=document.querySelectorAll('.ribbon');for(var r=0;r<rb.length;r++)if(/ضمان/.test(rb[r].textContent))rb[r].style.display='none';var rs=document.querySelectorAll('.s-metadata-row');for(var k=0;k<rs.length;k++){var rn=rs[k].querySelector('.s-metadata-row-name');if(rn&&/ضمان/.test(rn.textContent))rs[k].style.display='none';}
-}else H.classList.remove('ak-nomotor');
-var t=document.querySelectorAll('h2.total-price');
-for(var i=0;i<t.length;i++){var n=t[i].firstChild;
-for(;n;n=n.nextSibling){if(n.nodeType!==3)continue;var m=/^(\s*)(\d{4,})(\.\d+)?(\s*)$/.exec(n.nodeValue);if(!m)continue;
-var v=m[1]+m[2].replace(/\B(?=(\d{3})+(?!\d))/g,',')+(m[3]||'')+m[4];if(v!==n.nodeValue)n.nodeValue=v;}}
-}catch(x){}};
-var q=0;var mo=new MutationObserver(function(){if(q)return;q=1;requestAnimationFrame(function(){q=0;fmt();});});
+var AR=/[\u0660-\u0669\u06F0-\u06F9]/g,arn=function(c){var k=c.charCodeAt(0);return String(k>=0x06F0?k-0x06F0:k-0x0660);};
+var fmtNode=function(n){if(!n||n.nodeType!==3)return;var v0=n.nodeValue;if(!v0)return;var v=AR.test(v0)?v0.replace(AR,arn).replace(/\u066C/g,','):v0;AR.lastIndex=0;
+var m=/^(\s*)(\d{4,})(\.\d+)?(\s*)$/.exec(v);if(m)v=m[1]+m[2].replace(/\B(?=(\d{3})+(?!\d))/g,',')+(m[3]||'')+m[4];if(v!==v0)n.nodeValue=v;};
+var fmtH=function(h){for(var n=h.firstChild;n;n=n.nextSibling)fmtNode(n);};
+var fmt=function(){try{var t=document.querySelectorAll('h2.total-price');for(var i=0;i<t.length;i++)fmtH(t[i]);}catch(x){}};
+// يشتغل داخل نداء المراقب نفسه (قبل الرسم) بدل requestAnimationFrame، فما يظهر الرقم الخام ولا لحظة
+var mo=new MutationObserver(function(ms){try{for(var i=0;i<ms.length;i++){var tg=ms[i].target,el=tg.nodeType===3?tg.parentElement:tg;if(!el)continue;
+var h=el.closest?el.closest('h2.total-price'):null;if(h){fmtH(h);continue;}
+if(ms[i].type==='childList'&&el.querySelectorAll){var ad=ms[i].addedNodes;for(var j=0;j<ad.length;j++){var a=ad[j];if(a.nodeType!==1)continue;if(a.matches&&a.matches('h2.total-price'))fmtH(a);var q=a.querySelectorAll?a.querySelectorAll('h2.total-price'):[];for(var k=0;k<q.length;k++)fmtH(q[k]);}}}}catch(x){}});
 var go=function(){if(document.body){mo.observe(document.body,{childList:true,subtree:true,characterData:true});fmt();}};
 if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
 }catch(e){}})();
