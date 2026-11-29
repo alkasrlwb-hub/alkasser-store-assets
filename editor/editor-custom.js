@@ -1429,3 +1429,25 @@ if(!b)return;var i=b.closest('salla-quantity-input').querySelector('input');if(!
 var v0=i.value,n=0,tm=setInterval(function(){n++;if(i.value!==v0||n>30){clearInterval(tm);if(i.value!==v0)setTimeout(function(){try{i.dispatchEvent(new Event('change',{bubbles:true}));}catch(x){}},350);}},100);
 },true);
 }catch(e){}})();
+;(function(){try{
+// الجولة 26: (1) رقم الكمية في /cart بلون داكن (كان أبيض على بطاقة بيضاء). (2) إجمالي صفحة المنتج يحتفظ بفاصل الآلاف بعد +/-. (3) سكوتر الأطفال اليدوي (بلا ماطور) بلا شارة/سطر ضمان.
+var st=document.createElement('style');
+st.textContent='html body.cart salla-quantity-input input.s-quantity-input-input{color:#0B1A33!important;-webkit-text-fill-color:#0B1A33!important}html.ak-nomotor #ak-wbadge{display:none!important}';
+(document.head||document.documentElement).appendChild(st);
+var NOMOTOR=/\/p1950208398(?:[\/?#]|$)/;
+var fmt=function(){try{
+var H=document.documentElement;
+if(NOMOTOR.test(location.pathname)){H.classList.add('ak-nomotor');
+var bd=document.getElementById('ak-wbadge');if(bd)bd.remove();
+var ns=document.querySelectorAll('#ak-ship div');for(var j=0;j<ns.length;j++)if(/^\s*ضمان\s*6\s*أشهر/.test(ns[j].textContent)&&ns[j].children.length===0)ns[j].style.display='none';
+var rb=document.querySelectorAll('.ribbon');for(var r=0;r<rb.length;r++)if(/ضمان/.test(rb[r].textContent))rb[r].style.display='none';var rs=document.querySelectorAll('.s-metadata-row');for(var k=0;k<rs.length;k++){var rn=rs[k].querySelector('.s-metadata-row-name');if(rn&&/ضمان/.test(rn.textContent))rs[k].style.display='none';}
+}else H.classList.remove('ak-nomotor');
+var t=document.querySelectorAll('h2.total-price');
+for(var i=0;i<t.length;i++){var n=t[i].firstChild;
+for(;n;n=n.nextSibling){if(n.nodeType!==3)continue;var m=/^(\s*)(\d{4,})(\.\d+)?(\s*)$/.exec(n.nodeValue);if(!m)continue;
+var v=m[1]+m[2].replace(/\B(?=(\d{3})+(?!\d))/g,',')+(m[3]||'')+m[4];if(v!==n.nodeValue)n.nodeValue=v;}}
+}catch(x){}};
+var q=0;var mo=new MutationObserver(function(){if(q)return;q=1;requestAnimationFrame(function(){q=0;fmt();});});
+var go=function(){if(document.body){mo.observe(document.body,{childList:true,subtree:true,characterData:true});fmt();}};
+if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
+}catch(e){}})();
