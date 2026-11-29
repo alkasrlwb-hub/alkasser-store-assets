@@ -1432,7 +1432,7 @@ var v0=i.value,n=0,tm=setInterval(function(){n++;if(i.value!==v0||n>30){clearInt
 ;(function(){try{
 // الجولة 26: (1) رقم الكمية في /cart بلون داكن (كان أبيض على بطاقة بيضاء). (2) إجمالي صفحة المنتج يحتفظ بفاصل الآلاف بعد +/-. (3) سكوتر الأطفال اليدوي (بلا ماطور) بلا شارة/سطر ضمان.
 var st=document.createElement('style');
-st.textContent='html body.cart salla-quantity-input input.s-quantity-input-input{color:#0B1A33!important;-webkit-text-fill-color:#0B1A33!important}html.ak-nomotor #ak-wbadge{display:none!important}';
+st.textContent='html body.cart salla-quantity-input input.s-quantity-input-input{color:#0B1A33!important;-webkit-text-fill-color:#0B1A33!important}html.ak-nomotor #ak-wbadge{display:none!important}html[data-akpw="moto"] body.cart salla-quantity-input input.s-quantity-input-input{color:#F2F5FA!important;-webkit-text-fill-color:#F2F5FA!important}';
 (document.head||document.documentElement).appendChild(st);
 var NOMOTOR=/\/p1950208398(?:[\/?#]|$)/;
 var fmt=function(){try{
