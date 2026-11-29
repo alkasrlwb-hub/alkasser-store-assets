@@ -1,7 +1,7 @@
 /* الجولة 20: غطاء ضد وميض الثيم الأصلي. الـCSS (editor-custom.css) يخفي body في الرئيسية/القسم/المنتج/السلة لين يجهز الـbundle، وهنا نكشفه (html.ak-ready) بعد تركيب العالم أو فشل التحميل. أقصى مهلة 1.5 ثانية من بداية التنقل، وفي الـCSS مهلة مستقلة تكشف الصفحة حتى لو ما اشتغل هذا الكود إطلاقاً */
 (function(){try{
 var d=document.documentElement;if(d.classList.contains('ak-ready'))return;
-var B='https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@42dd660634bd794ee22f045e9b9aaddba55caa93/ak-bundle.js';
+var B='https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@e0307bff06adfb6a2cd882e0787acfbf601ee25e/ak-bundle.js';
 var CAP=900,done=0,loadedAt=0,seenAt=0,failed=0,iv,obs,now=function(){return window.performance&&performance.now?performance.now():Date.now()};
 var b=document.body;
 function ready(){if(done)return;done=1;try{d.classList.add('ak-ready')}catch(e){}try{var s=document.getElementById('ak-precloak');if(s&&s.parentNode)s.parentNode.removeChild(s)}catch(e){}try{obs&&obs.disconnect()}catch(e){}try{clearInterval(iv)}catch(e){}}
@@ -157,7 +157,7 @@ window.AK_WORLDS_CONFIG.data.m_whatsapp = window.AK_WORLDS_CONFIG.WA.moto;
 // مقارنة طاولات 4 في 1 (قسم 4 في 1 + صفحات الطاولات الثلاث). أي نص في ak-q4compare.js يتغير من هنا بنفس الاسم: title, lead, common, rows, diff, notes
 window.AK_WORLDS_CONFIG.q4cmp = { on: true };
 // الجولة 8: ملف واحد ak-bundle.js = المحرك + catflow + light + r7 + q4compare (+ r9 من الجولة 9 + r10 من الجولة 10 + r11 من الجولة 11 + r12 من الجولة 12 + r13 من الجولة 13 + r14 من الجولة 14) (بدل 5 طلبات). المصدر في المستودع، ويتبنى بـ tools/bundle.mjs
-try { var akb = document.createElement('script'); akb.src = 'https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@42dd660634bd794ee22f045e9b9aaddba55caa93/ak-bundle.js'; akb.async = true; akb.onload = function () { try { window.__akLoad && window.__akLoad(1); } catch (e) {} }; akb.onerror = function () { try { window.__akLoad && window.__akLoad(0); } catch (e) {} }; (document.head || document.documentElement).appendChild(akb); } catch (e) {}
+try { var akb = document.createElement('script'); akb.src = 'https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@e0307bff06adfb6a2cd882e0787acfbf601ee25e/ak-bundle.js'; akb.async = true; akb.onload = function () { try { window.__akLoad && window.__akLoad(1); } catch (e) {} }; akb.onerror = function () { try { window.__akLoad && window.__akLoad(0); } catch (e) {} }; (document.head || document.documentElement).appendChild(akb); } catch (e) {}
 // مؤقتًا: إخفاء أقسام القائمة غير المعروضة (الطاولات والمراجيح والسكوترات فقط)
 var HIDE = ['أثاث منزلي - مكتبي', 'سيارات الأطفال', 'المدونة', 'أجهزة رياضية ولياقة', 'زحاليق', 'طاولات وكراسي الطعام', 'الديكور وأشجار الزينة'];
 // نفس الأقسام بالرقم (تشمل الأقسام الفرعية و«عرض الكل») + المدونة
@@ -1437,15 +1437,38 @@ if (document.body) start(); else document.addEventListener('DOMContentLoaded', s
 } catch (e) {}
 })();
 ;(function(){try{
-// الجولة 25: إجمالي صندوق الشراء يتأخر خطوة بعد +/- (سلة تحسب السعر قبل ما تتحدّث الكمية). نعيد حدث change بعد ما تستقر الكمية فيتحدّث الإجمالي.
-document.addEventListener('click',function(e){
-var b=e.target&&e.target.closest&&e.target.closest('salla-quantity-input .s-quantity-input-increase-button,salla-quantity-input .s-quantity-input-decrease-button');
-if(!b)return;var i=b.closest('salla-quantity-input').querySelector('input');if(!i)return;
-var v0=i.value,n=0,tm=setInterval(function(){n++;if(i.value!==v0||n>30){clearInterval(tm);if(i.value!==v0)setTimeout(function(){try{i.dispatchEvent(new Event('change',{bubbles:true}));}catch(x){}},350);}},100);
-},true);
+// الجولة 31: الإجمالي في صفحة المنتج = سعر الحبة × الكمية الحالية، يتحدّث فوراً مع كل ضغطة +/- (بدون انتظار سلة)، ويتصحح برد سلة لما يكون الرد لآخر طلب وبنفس الكمية المعروضة. ردود سلة توصل بغير ترتيبها، فالرد القديم ما يغلب الجديد. بعد ما تهدأ الضغطات (450ms) نطلب السعر من سلة مرة وحدة بالكمية الحالية لو ما انطلب، مباشرة بدون ما نلمس خانة الكمية. حيلة الجولة 25 (إعادة change على الخانة بعد كل ضغطة) انشالت: كانت ترجّع الخانة لقيمة قديمة فتضيع ضغطات.
+if(window.__AK_R31Q__)return;window.__AK_R31Q__=1;
+var D=document,seq=0,lastU=0,unit=null,exact=null,lastReqQ=null,sentQ=null,tmr=0;
+var AR=/[٠-٩۰-۹]/g,arn=function(c){var k=c.charCodeAt(0);return String(k>=0x06F0?k-0x06F0:k-0x0660);};
+var west=function(s){return String(s==null?'':s).replace(AR,arn).replace(/٬/g,',').replace(/٫/g,'.');};
+var qIn=function(){return D.querySelector('form.product-form input[name="quantity"]')||D.querySelector('salla-quantity-input input');};
+var curQ=function(){var i=qIn(),n=i?parseInt(west(i.value),10):1;return n>0?n:1;};
+var fmtN=function(v){v=Math.round(v*100)/100;var s=(Math.abs(v%1)<1e-9)?String(Math.round(v)):v.toFixed(2);var p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');return p.join('.');};
+var txt=function(h){var w=D.createTreeWalker(h,4),n;while((n=w.nextNode()))if(/[\d٠-٩۰-۹]/.test(n.nodeValue))return n;return null;};
+var val=function(h){var n=txt(h);if(!n)return null;var v=parseFloat(west(n.nodeValue).replace(/[^\d.]/g,''));return v>0?v:null;};
+var mainH=function(){var hs=D.querySelectorAll('#main-content h2.total-price, h2.total-price');for(var i=0;i<hs.length;i++){var h=hs[i];if(h.closest('.navbar-details')||h.closest('.price_is_on_sale.hidden'))continue;if(val(h))return h;}return null;};
+var target=function(){var q=curQ();if(exact&&exact.q===q&&exact.s===seq)return exact.p;if(unit!=null)return unit*q;return null;};
+var busy=false;
+var paint=function(){if(busy)return;if(unit==null){var m=mainH();if(m){var v0=val(m);if(v0)unit=v0/curQ();}}var v=target();if(v==null)return;var s=fmtN(v);busy=true;try{var hs=D.querySelectorAll('h2.total-price');for(var i=0;i<hs.length;i++){var n=txt(hs[i]);if(!n)continue;var o=n.nodeValue,m2=/^(\s*)([\s\S]*?)(\s*)$/.exec(o),cur=m2[2];if(cur==='0'&&hs[i].closest('.price_is_on_sale'))continue;if(cur!==s)n.nodeValue=m2[1]+s+(m2[3]||' ');}}catch(x){}busy=false;};
+var hook=function(){var P=window.salla&&salla.api&&salla.api.product;if(!P||typeof P.getPrice!=='function')return false;if(P.getPrice.__ak31)return true;var o=P.getPrice;
+var f=function(a){var my=++seq,q=null;try{if(a&&typeof a.get==='function')q=parseInt(west(a.get('quantity')),10);else if(a&&a.quantity!=null)q=parseInt(west(a.quantity),10);}catch(x){}if(q>0)lastReqQ=q;
+var p=o.apply(this,arguments);try{if(p&&typeof p.then==='function')p.then(function(r){try{var d=r&&r.data;if(!d||d.price==null||!(q>0))return;var pr=parseFloat(west(d.price));if(!(pr>=0))return;if(my>=lastU){lastU=my;unit=pr/q;}if(my===seq)exact={q:q,p:pr,s:my};paint();}catch(x){}},function(){});}catch(x){}return p;};
+f.__ak31=1;P.getPrice=f;return true;};
+var settle=function(){clearTimeout(tmr);tmr=setTimeout(function(){try{var i=qIn(),fm=i&&i.form;if(!fm)return;var q=curQ();if(lastReqQ!==q&&sentQ!==q){sentQ=q;var P=window.salla&&salla.api&&salla.api.product;if(P&&P.getPrice&&P.getPrice.__ak31){var fd=new FormData(fm);fd.set('quantity',String(q));P.getPrice(fd);}}}catch(x){}},450);};
+D.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('salla-quantity-input .s-quantity-input-increase-button,salla-quantity-input .s-quantity-input-decrease-button');if(!b||!D.body||!D.body.classList.contains('product-single'))return;
+var i=b.closest('salla-quantity-input').querySelector('input'),v0=i?i.value:null,n=0;sentQ=null;setTimeout(paint,0);
+var t=setInterval(function(){n++;if((i&&i.value!==v0)||n>20){clearInterval(t);paint();settle();}},25);},true);
+var onQ=function(e){var t=e.target;if(t&&t.name==='quantity'&&D.body&&D.body.classList.contains('product-single')){paint();settle();}};
+D.addEventListener('input',onQ,true);D.addEventListener('change',onQ,true);
+var mo=new MutationObserver(function(ms){if(busy)return;for(var i=0;i<ms.length;i++){var tg=ms[i].target,el=tg.nodeType===3?tg.parentElement:tg;if(!el||!el.closest)continue;if(el.closest('h2.total-price')){paint();return;}if(el.closest('salla-quantity-input'))hv();if(ms[i].type==='childList'){var ad=ms[i].addedNodes;for(var j=0;j<ad.length;j++){var a=ad[j];if(a.nodeType===1&&((a.matches&&a.matches('h2.total-price'))||(a.querySelector&&a.querySelector('h2.total-price')))){paint();return;}}}}});
+// نلتقط تغيّر قيمة خانة الكمية لحظة ما يكتبها مكوّن سلة (قبل الرسم) فما يطلع ولا إطار فيه كمية جديدة مع إجمالي قديم
+var VD=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');var hv=function(){try{var i=qIn();if(!i||i.__ak31v||!VD||!VD.set)return;i.__ak31v=1;Object.defineProperty(i,'value',{configurable:true,enumerable:true,get:function(){return VD.get.call(this);},set:function(v){VD.set.call(this,v);try{paint();}catch(x){}}});}catch(x){}};
+var n0=0,boot=function(){if(!D.body||!D.body.classList.contains('product-single'))return;hv();var ok=hook();if(!ok&&n0++<100){setTimeout(boot,100);return;}mo.observe(D.body,{childList:true,subtree:true,characterData:true});paint();};
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boot();
 }catch(e){}})();
 ;(function(){try{
-// الجولة 26+28+29+30: (1) رقم الكمية في /cart: الخانة نفسها بيضاء ورقمها كحلي في كل العوالم (ما يعتمد على العالم ولا على خلفية البطاقة). (2) عناوين «عروض المنتج» (salla-offer) مقروءة. (3) إجمالي صفحة المنتج بفاصل الآلاف فوراً (بدون وميض). الضمان: صار في warrantyFix/shipBox (akNoMotor).
+// الجولة 26+28+29+30+31: (1) رقم الكمية في /cart: الخانة نفسها بيضاء ورقمها كحلي في كل العوالم (ما يعتمد على العالم ولا على خلفية البطاقة). (2) عناوين «عروض المنتج» (salla-offer) مقروءة. (3) إجمالي صفحة المنتج بفاصل الآلاف فوراً (بدون وميض). الضمان: صار في warrantyFix/shipBox (akNoMotor).
 var st=document.createElement('style');
 st.textContent='html body:not(#ak-q1):not(#ak-q2).cart salla-quantity-input input.s-quantity-input-input{background:#FFFFFF!important;background-color:#FFFFFF!important;color:#0B1A33!important;-webkit-text-fill-color:#0B1A33!important;opacity:1!important;border-radius:8px!important;font-weight:800!important}'+
 'html body:not(#ak-o1):not(#ak-o2) salla-offer .s-offer-wrapper{background:#FEF2F2!important;background-color:#FEF2F2!important}'+
@@ -1461,7 +1484,10 @@ st.textContent='html body:not(#ak-q1):not(#ak-q2).cart salla-quantity-input inpu
 'html[data-akpw]:not([data-ak-bar]) body.product-single:not(#ak-n1):not(#ak-n2) .navbar-details :is(h1,h1 *,h2,h2 *,.total-price,.total-price *,.form-label,.form-label *){color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;opacity:1!important}'+
 'html[data-akpw]:not([data-ak-bar]) body.product-single:not(#ak-n1):not(#ak-n2) .navbar-details :is(.s-button-btn.s-button-primary,.s-button-btn.s-button-primary *){color:var(--akp-acc)!important;-webkit-text-fill-color:var(--akp-acc)!important;opacity:1!important}'+
 'html[data-akpw="moto"] body.product-single:not(#ak-m1):not(#ak-m2):not(#ak-m3) :is(.sticky-product-bar,.navbar-details) :is(.s-button-btn.s-button-primary,.s-button-btn.s-button-primary *){color:#FF4D5B!important;-webkit-text-fill-color:#FF4D5B!important;opacity:1!important}'+
-':is(html[data-akpw="moto"],html.akw-moto) #ak-dn .akn-i:has(>a.akn-t[href*="world=moto"]){--n-acc:#FF4D5B!important}';
+':is(html[data-akpw="moto"],html.akw-moto) #ak-dn .akn-i:has(>a.akn-t[href*="world=moto"]){--n-acc:#FF4D5B!important}'+
+// الجولة 31: (أ) على الجوال (أقل من 1024) شريط سلة الأصلي .navbar-details داخل صندوق الشراء دايماً: ثابت مكانه، شفاف، بدون انتقال، وما يظهر منه إلا صف الكمية +/- (الصورة والعنوان والإجمالي غير المنسّق والأزرار المكررة مخفية) من أول رسم، بدون انتظار data-ak-bar. كان يطلع لوحة كحلية بنص كحلي (1.1) قرابة ثانية. الشريط السفلي الثابت هو #ak-buy وما تأثر. (ب) أيقونة زر السلة المحدّد في صندوق الشراء الفاتح: tables #0E7490 وplay #7A5B00 (كانت 1.81 وأضعف).
+'@media(max-width:1023.98px){html body.product-single.product-single:not(#ak-d1):not(#ak-d2) .navbar-details{display:block!important;position:static!important;inset:auto!important;transform:none!important;z-index:auto!important;background:transparent!important;background-color:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;transition:none!important;animation:none!important}html body.product-single.product-single:not(#ak-d1):not(#ak-d2) .navbar-details :is(.navbar-details-inner,.contnet,.content-inner,.title-count){background:transparent!important;background-image:none!important;box-shadow:none!important;transition:none!important;animation:none!important}html body.product-single.product-single:not(#ak-d1):not(#ak-d2) .navbar-details :is(.btns,.total-price,.img,h1.product-title){display:none!important}html body.product-single.product-single:not(#ak-d1):not(#ak-d2) .navbar-details .sticky-product-bar__quantity{flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding:6px 0 10px!important}}'+
+'html[data-akpw="tables"] body.product-single:not(#ak-c1):not(#ak-c2) #main-content .sticky-product-bar>salla-add-product-button .s-button-btn.s-button-primary :is(svg,svg *){fill:#0E7490!important;color:#0E7490!important}html[data-akpw="play"] body.product-single:not(#ak-c1):not(#ak-c2) #main-content .sticky-product-bar>salla-add-product-button .s-button-btn.s-button-primary :is(svg,svg *){fill:#7A5B00!important;color:#7A5B00!important}';
 (document.head||document.documentElement).appendChild(st);
 var AR=/[\u0660-\u0669\u06F0-\u06F9]/g,arn=function(c){var k=c.charCodeAt(0);return String(k>=0x06F0?k-0x06F0:k-0x0660);};
 var fmtNode=function(n){if(!n||n.nodeType!==3)return;var v0=n.nodeValue;if(!v0)return;var v=AR.test(v0)?v0.replace(AR,arn).replace(/\u066C/g,','):v0;AR.lastIndex=0;
