@@ -1,7 +1,7 @@
 /* الجولة 20: غطاء ضد وميض الثيم الأصلي. الـCSS (editor-custom.css) يخفي body في الرئيسية/القسم/المنتج/السلة لين يجهز الـbundle، وهنا نكشفه (html.ak-ready) بعد تركيب العالم أو فشل التحميل. أقصى مهلة 1.5 ثانية من بداية التنقل، وفي الـCSS مهلة مستقلة تكشف الصفحة حتى لو ما اشتغل هذا الكود إطلاقاً */
 (function(){try{
 var d=document.documentElement;if(d.classList.contains('ak-ready'))return;
-var B='https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@e0307bff06adfb6a2cd882e0787acfbf601ee25e/ak-bundle.js';
+var B='https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@90ba166df19e047b52f01c3be4aa15b67b2ecb45/ak-bundle.js';
 var CAP=900,done=0,loadedAt=0,seenAt=0,failed=0,iv,obs,now=function(){return window.performance&&performance.now?performance.now():Date.now()};
 var b=document.body;
 function ready(){if(done)return;done=1;try{d.classList.add('ak-ready')}catch(e){}try{var s=document.getElementById('ak-precloak');if(s&&s.parentNode)s.parentNode.removeChild(s)}catch(e){}try{obs&&obs.disconnect()}catch(e){}try{clearInterval(iv)}catch(e){}}
@@ -157,7 +157,7 @@ window.AK_WORLDS_CONFIG.data.m_whatsapp = window.AK_WORLDS_CONFIG.WA.moto;
 // مقارنة طاولات 4 في 1 (قسم 4 في 1 + صفحات الطاولات الثلاث). أي نص في ak-q4compare.js يتغير من هنا بنفس الاسم: title, lead, common, rows, diff, notes
 window.AK_WORLDS_CONFIG.q4cmp = { on: true };
 // الجولة 8: ملف واحد ak-bundle.js = المحرك + catflow + light + r7 + q4compare (+ r9 من الجولة 9 + r10 من الجولة 10 + r11 من الجولة 11 + r12 من الجولة 12 + r13 من الجولة 13 + r14 من الجولة 14) (بدل 5 طلبات). المصدر في المستودع، ويتبنى بـ tools/bundle.mjs
-try { var akb = document.createElement('script'); akb.src = 'https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@e0307bff06adfb6a2cd882e0787acfbf601ee25e/ak-bundle.js'; akb.async = true; akb.onload = function () { try { window.__akLoad && window.__akLoad(1); } catch (e) {} }; akb.onerror = function () { try { window.__akLoad && window.__akLoad(0); } catch (e) {} }; (document.head || document.documentElement).appendChild(akb); } catch (e) {}
+try { var akb = document.createElement('script'); akb.src = 'https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@90ba166df19e047b52f01c3be4aa15b67b2ecb45/ak-bundle.js'; akb.async = true; akb.onload = function () { try { window.__akLoad && window.__akLoad(1); } catch (e) {} }; akb.onerror = function () { try { window.__akLoad && window.__akLoad(0); } catch (e) {} }; (document.head || document.documentElement).appendChild(akb); } catch (e) {}
 // مؤقتًا: إخفاء أقسام القائمة غير المعروضة (الطاولات والمراجيح والسكوترات فقط)
 var HIDE = ['أثاث منزلي - مكتبي', 'سيارات الأطفال', 'المدونة', 'أجهزة رياضية ولياقة', 'زحاليق', 'طاولات وكراسي الطعام', 'الديكور وأشجار الزينة'];
 // نفس الأقسام بالرقم (تشمل الأقسام الفرعية و«عرض الكل») + المدونة
