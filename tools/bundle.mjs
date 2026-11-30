@@ -10,7 +10,7 @@ import { gzipSync } from 'node:zlib';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const req = createRequire(import.meta.url);
 const esbuild = req(process.env.ESBUILD || '/opt/npm-tools/node_modules/esbuild');
-const parts = ['ak-catflow.js', 'ak-light.js', 'ak-r7.js', 'ak-q4compare.js', 'ak-r9.js', 'ak-r10.js', 'ak-r11.js', 'ak-r12.js', 'ak-r13.js', 'ak-r14.js', 'ak-r15.js', 'ak-r16.js', 'ak-r17.js'];
+const parts = ['ak-catflow.js', 'ak-light.js', 'ak-r7.js', 'ak-q4compare.js', 'ak-r9.js', 'ak-r10.js', 'ak-r11.js', 'ak-r12.js', 'ak-r13.js', 'ak-r14.js', 'ak-r15.js', 'ak-r16.js', 'ak-r17.js', 'ak-r18.js'];
 // الجولة 15: :has(.ak-worlds--X) كان يعيد حساب تنسيق الصفحة كلها مع كل تعديل (تجمد ثواني على الجوال).
 // نحوّله لكلاس على <html> (akw-X) يحطه ak-r15.js. وسلايدرات العوالم اللي فيها قسم البلياردو تجيب 9 زيادة لأن نسخ cm المخفية تاخذ أماكن.
 const fix = (code) => code.replace(/:has\(\.ak-worlds--(tables|play|moto)\)/g, '.akw-$1');
