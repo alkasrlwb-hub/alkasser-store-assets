@@ -526,7 +526,7 @@ var cw = 'tables'; try { cw = localStorage.getItem('ak-world') || 'tables'; } ca
 // الجولة 19: سلة ما تعطينا مدينة الضيف (salla.config.user بدون عنوان، والسلة بدون عنوان شحن قبل صفحة الدفع)، فنسأل العميل ونحفظ جوابه
 var CK = 'ak-city', COV = { riyadh: 1, jeddah: 1, dammam: 1, qassim: 1 }, CN = [['riyadh', 'الرياض'], ['jeddah', 'جدة'], ['dammam', 'الدمام (يشمل الخبر والظهران)'], ['qassim', 'القصيم'], ['other', 'مدينة ثانية']];
 var cityMem = '';
-var cityGet = function () { try { return localStorage.getItem(CK) || cityMem; } catch (e4) { return cityMem; } };
+var cityGet = function () { try { return localStorage.getItem(CK) || cityMem || 'riyadh'; } catch (e4) { return cityMem || 'riyadh'; } };
 var citySet = function (v) { cityMem = v; try { if (v) localStorage.setItem(CK, v); else localStorage.removeItem(CK); } catch (e5) {} };
 var n = document.createElement('div'); n.id = 'ak-wa-cart';
 var paintCart = function () {
