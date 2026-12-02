@@ -553,6 +553,25 @@ c.style.margin = '10px 0 0'; n.appendChild(c);
 };
 paintCart();
 sw.parentNode.insertBefore(n, sw);
+// الجولة 33: الإجمالي بعد خصم التحويل البنكي (نسبة العرض في سلة: التسويق ← العروض الترويجية). الرقم يُحسب من مجموع السلة الظاهر، لا أسعار مكتوبة هنا
+var BP = 1.5, odx = sw.closest('.order-details') || document.querySelector('.order-details');
+if (odx && !document.getElementById('ak-bank-line')) {
+var bl = document.createElement('div'); bl.id = 'ak-bank-line'; bl.hidden = true;
+bl.setAttribute('style', 'margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#F0F9FF;border:1px dashed #0369A1;color:#0C4A6E;font-weight:700;font-size:15px;line-height:1.7;text-align:start');
+var bnum = function (el) { if (!el) return 0; var s = (el.textContent || '').replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 1632; }).replace(/[^\d.]/g, ''); return parseFloat(s) || 0; };
+var bfmt = function (v) { return (Math.round(v * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }); };
+var paintBank = function () {
+var rows = odx.querySelectorAll('div.text-lg'), tr = null;
+for (var q = 0; q < rows.length; q++) { if ((rows[q].textContent || '').replace(/\s+/g, '').indexOf('الإجمالي') === 0) { tr = rows[q]; break; } }
+var total = tr ? bnum(tr.lastElementChild) : 0, sub = bnum(document.getElementById('sub-total'));
+if (!total || !sub) { if (!bl.hidden) bl.hidden = true; return; }
+var ds = sub * BP / 100, tx = 'ادفع بالتحويل البنكي وخذ خصم ' + BP + '%: الإجمالي ' + bfmt(total - ds) + ' ر.س (توفّر ' + bfmt(ds) + ' ر.س)';
+if (bl.textContent !== tx) bl.textContent = tx;
+if (bl.hidden) bl.hidden = false;
+};
+n.parentNode.insertBefore(bl, n); paintBank();
+try { new MutationObserver(paintBank).observe(odx, { childList: true, subtree: true, characterData: true }); } catch (e6) {}
+}
 }
 } catch (e) {}
 };
