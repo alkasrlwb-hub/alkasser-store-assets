@@ -563,9 +563,9 @@ var bfmt = function (v) { return (Math.round(v * 100) / 100).toLocaleString('en-
 var paintBank = function () {
 var rows = odx.querySelectorAll('div.text-lg'), tr = null;
 for (var q = 0; q < rows.length; q++) { if ((rows[q].textContent || '').replace(/\s+/g, '').indexOf('الإجمالي') === 0) { tr = rows[q]; break; } }
-var total = tr ? bnum(tr.lastElementChild) : 0, sub = bnum(document.getElementById('sub-total'));
-if (!total || !sub) { if (!bl.hidden) bl.hidden = true; return; }
-var ds = sub * BP / 100, tx = 'ادفع بالتحويل البنكي وخذ خصم ' + BP + '%: الإجمالي ' + bfmt(total - ds) + ' ر.س (توفّر ' + bfmt(ds) + ' ر.س)';
+var total = tr ? bnum(tr.lastElementChild) : 0, shr = document.getElementById('shipping-cost'), sh = (shr && !shr.classList.contains('hidden')) ? bnum(shr.lastElementChild) : 0;
+if (!total) { if (!bl.hidden) bl.hidden = true; return; }
+var ds = Math.max(total - sh, 0) * BP / 100, tx = 'ادفع بالتحويل البنكي وخذ خصم ' + BP + '%: الإجمالي ' + bfmt(total - ds) + ' ر.س (توفّر ' + bfmt(ds) + ' ر.س)';
 if (bl.textContent !== tx) bl.textContent = tx;
 if (bl.hidden) bl.hidden = false;
 };
