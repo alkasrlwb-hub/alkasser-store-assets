@@ -1,0 +1,21 @@
+const deep=(root,sel,out=[])=>{root.querySelectorAll(sel).forEach(e=>out.push(e));root.querySelectorAll('*').forEach(e=>{if(e.shadowRoot)deep(e.shadowRoot,sel,out)});return out};
+const M=[["8d7e0744", "ملحقات طاولة 4 في 1 عصي وكور ومضارب تنس وهوكي ومثلث"], ["4534e74a", "طاولة 4 في 1 الدوارة بوضع البلياردو بقماش أزرق في غرفة"], ["f666367c", "كل الملحقات اللي تجيك مع طاولة 4 في 1 أسود مع أزرق"], ["8b513f8a", "خطوات قلب طاولة 4 في 1 من بلياردو إلى هوكي بالصور"], ["b0974fbc", "طاولة 4 في 1 الدوارة بوضع الهوكي الهوائي مع حامل الكور"], ["2124df8a", "طاولة 4 في 1 الدوارة بوضع البلياردو في مجلس عربي"], ["2417bf79", "سطح البلياردو الأزرق أثناء قلب طاولة 4 في 1 الدوارة"], ["ae287866", "سطح الهوكي أثناء قلب طاولة 4 في 1 الدوارة"], ["d8db964b", "طاولة 4 في 1 الدوارة بوضع البلياردو من زاوية جانبية"], ["ef02eb80", "مثلث كور البلياردو والطباشير على قماش طاولة 4 في 1 الأزرق"], ["c20ec0a1", "حامل مضارب وقرص الهوكي على جنب طاولة 4 في 1"], ["ab4643d1", "أزرار تشغيل مراوح الهوكي والعداد في طاولة 4 في 1"], ["c076caa7", "زاوية مطلية فضي وجيب بشبك في طاولة 4 في 1 الدوارة"], ["c1ae8d64", "شابان يلعبان بلياردو على طاولة 4 في 1 في الصالة"], ["9be1e4c6", "شابان يلعبان على طاولة 4 في 1 بوضع طاولة تنس في البيت"], ["3d3f89b8", "طاولة 4 في 1 بوضع طاولة الطعام مع كراسي في غرفة الطعام"], ["88ae56eb", "شابان يلعبان هوكي هوائي على طاولة 4 في 1 في المجلس"], ["c93309a9", "طاولة 4 في 1 الدوارة بوضع البلياردو مع العصي والكور"], ["ebc6e0b3", "طاولة 4 في 1 الدوارة بوضع الهوكي الهوائي بخلفية ستارة"], ["5fd4c6e9", "طاولة 4 في 1 الدوارة بوضع طاولة تنس مع الشبكة"], ["f3cfafe6", "طاولة 4 في 1 الدوارة بوضع طاولة الطعام أو المكتب"], ["2c806b10", "لوحة أزرار الهوكي في طاولة 4 في 1 من قريب"], ["7e656ec2", "طاولة 4 في 1 بوضع طاولة الطعام لأربعة أشخاص مع العشاء"], ["d261d5f0", "طاولة 4 في 1 بوضع طاولة مكتبية للاجتماعات مع كراسي مكتب"], ["df21527a", "شابان يلعبان هوكي على طاولة 4 في 1 في صالة مضيئة"]]; const PID='1821944654';
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+for(let k=0;k<40;k++){await sleep(1000); const u=document.querySelector('s-uploader'); if(u&&u.shadowRoot&&u.shadowRoot.querySelectorAll('.s-media-tile').length>=5)break}
+if(!location.pathname.endsWith(PID)) throw new Error('wrong page '+location.pathname);
+const sr=document.querySelector('s-uploader').shadowRoot; const mo=sr.querySelector('.s-media-tile--more'); if(mo){(mo.querySelector('s-button,button')||mo).click(); await sleep(1200)}
+const tiles=[...sr.querySelectorAll('.s-media-tile')]; const log=[];
+for(const t of tiles){
+ const dd=t.querySelector('s-dropdown'); if(!dd){log.push('NODD');continue} const name=(dd.querySelector('.s-media-tile__menu-name')||{}).textContent||''; const key=name.slice(0,8); const hit=M.find(m=>m[0]===key); if(!hit){log.push('NOKEY '+name.slice(0,12));continue}
+ if((t.querySelector('small')||{}).textContent===hit[1]){log.push('SAME '+key);continue}
+ dd.querySelector('s-button[data-toggle]').click(); await sleep(500);
+ const lab=deep(document,'label').find(e=>/Alt Text/.test(e.textContent)&&e.offsetHeight>0); if(!lab){log.push('NOLAB '+key);continue}
+ (lab.closest('.s-dropdown__item')||lab).click(); await sleep(500);
+ const ta=deep(document,'textarea').find(x=>x.placeholder==='صف ما يظهر في الصورة'&&x.offsetHeight>0); if(!ta){log.push('NOTA '+key);continue}
+ ta.focus(); Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(ta,hit[1]); ta.dispatchEvent(new Event('input',{bubbles:true,composed:true})); ta.dispatchEvent(new Event('change',{bubbles:true,composed:true})); await sleep(300);
+ let n=ta; while(n&&!(n.className||'').toString().includes('s-media-alt hydrated')) n=n.parentElement||(n.getRootNode&&n.getRootNode().host);
+ deep(n,'s-button').find(b=>b.textContent.trim()==='حفظ').click(); await sleep(600); log.push('OK '+key);
+}
+const seen=new Set(); const ob=new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{const x=(n.innerText||n.textContent||'').trim(); if(x&&x.length<200)seen.add(x)}))}); ob.observe(document.body,{childList:true,subtree:true}); deep(document,'*').filter(e=>e.shadowRoot).forEach(e=>ob.observe(e.shadowRoot,{childList:true,subtree:true}));
+deep(document,'s-button').filter(b=>b.textContent.trim()==='حفظ'&&b.offsetHeight>0)[0].click(); await sleep(4000); ob.disconnect();
+JSON.stringify({loc:location.pathname,n:tiles.length,log,msgs:[...seen].slice(0,6)})
