@@ -1,0 +1,307 @@
+<style>:host{display:block;direction:rtl;text-align:right}
+
+
+/* ============ نظام التصميم الواحد (v16) ============
+   الألوان، كل لون بدور واحد:
+   الخلفية: أبيض (--tile) ورمادي فاتح (--bg، --well)
+   الكحلي: لون المتجر الأساسي #022c3f (--brand للأسطح، و--ink للعناوين والنص الغامق، تباينه على الأبيض أكثر من 13:1)، و--text للنص، و--muted للصغير
+   السماوي: زر الطلب فقط (--cta)
+   الأحمر: الهوكي والعداد فقط (--hoc)
+   الخط: وزنين بس 400 و700. الزوايا: بلاطة 24، صورة داخل بلاطة 16، أزرار حبة. ظل واحد. */
+:host{
+  --bg:#F4F7FB;--well:#EDF2F8;--tile:#FFFFFF;--line:#E3E9F1;
+  --brand:#022c3f;--ink:#022c3f;--text:#33435E;--muted:#5A6A83;
+  --cta:#22D3EE;--cta-press:#14BFD9;
+  --hoc:#D61F2A;
+  --r:24px;--ri:16px;--pill:999px;
+  --sh:0 1px 2px rgba(2,44,63,.05),0 10px 28px -16px rgba(2,44,63,.18);
+  --gap:12px;--pad:20px;--sec:88px;
+  --fs-h1:34px;--fs-h2:28px;--fs-h3:20px;--fs-b:17px;--fs-s:14px;--fs-n:44px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --font:"DINNextLTArabic-Regular","DIN Next LT Arabic","Readex Pro",Tahoma,system-ui,sans-serif;
+}
+@media (min-width:1024px){:root{--gap:16px;--pad:28px;--sec:128px;--fs-h1:52px;--fs-h2:40px;--fs-h3:22px;--fs-b:18px;--fs-s:15px;--fs-n:56px}}
+*{box-sizing:border-box}
+:host{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+.akroot{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:var(--fs-b);line-height:1.7;font-weight:400;overflow-x:clip}
+img,canvas,video,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+b,strong,h1,h2,h3{font-weight:700}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:12px}
+.num{font-variant-numeric:tabular-nums}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+@media (min-width:1024px){.wrap{padding:0 32px}}
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+/* بلاطة */
+.tile{background:var(--tile);border-radius:var(--r);box-shadow:var(--sh);border:1px solid rgba(2,44,63,.05);padding:var(--pad)}
+.ph{border-radius:var(--ri);overflow:hidden;background:var(--well)}
+.ph img{width:100%;height:100%;object-fit:cover}
+/* عناوين الأقسام */
+.sec{padding-top:var(--sec)}
+.sh{max-width:720px;margin-bottom:28px}
+@media (min-width:1024px){.sh{margin-bottom:40px}}
+.eye{display:block;font-size:var(--fs-s);font-weight:700;color:var(--muted);margin-bottom:8px}
+h1{font-size:var(--fs-h1);line-height:1.2;color:var(--ink);letter-spacing:-.01em}
+h2{font-size:var(--fs-h2);line-height:1.25;color:var(--ink);letter-spacing:-.01em}
+h3{font-size:var(--fs-h3);line-height:1.35;color:var(--ink)}
+.lead{margin-top:10px;color:var(--text)}
+.small{font-size:var(--fs-s);line-height:1.55;color:var(--muted)}
+/* الأزرار: زر طلب واحد (سماوي) وزر ثانوي واحد (إطار) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:var(--pill);font-weight:700;font-size:18px;line-height:1.2;transition:background .2s,transform .2s var(--ease);text-align:center}
+.btn:active{transform:scale(.98)}
+.btn.buy{background:var(--cta);color:var(--ink)}
+.btn.buy:hover{background:var(--cta-press)}
+.btn.sec2{background:var(--tile);color:var(--ink);box-shadow:inset 0 0 0 1.5px #C5D0DE}
+.btn.sec2:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn .ic{width:22px;height:22px}
+.btn.wide{width:100%}
+.lgs{display:inline-flex;gap:8px;align-items:center;vertical-align:middle}
+.lgs img{height:26px;width:auto;border-radius:6px}
+/* ===== الهيدر ومسار المتجر ===== */
+.top{background:var(--tile);border-bottom:1px solid var(--line)}
+.top .in{max-width:1200px;margin:0 auto;padding:0 16px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+@media (min-width:1024px){.top .in{padding:0 32px;height:72px}}
+.brand{display:block;border-radius:10px;overflow:hidden;flex:none}
+.brand img{height:44px;width:auto}
+.tnav{display:none;gap:4px;align-items:center}
+.tnav a,.chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--pill);font-size:15px;color:var(--text);white-space:nowrap}
+.tnav a:hover,.chips a:hover{background:var(--well);color:var(--ink)}
+.tnav a[aria-current],.chips a[aria-current]{background:var(--ink);color:#fff;font-weight:700}
+.tall{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:var(--pill);box-shadow:inset 0 0 0 1.5px #C5D0DE;font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap}
+.tall .ic{width:18px;height:18px}
+.chips{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px 12px;background:var(--tile);border-bottom:1px solid var(--line)}
+.chips::-webkit-scrollbar{display:none}
+@media (min-width:1024px){.tnav{display:flex}.chips{display:none}}
+.crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:var(--fs-s);color:var(--muted);margin-bottom:14px}
+.crumb a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#C5D0DE}
+.crumb a:hover{color:var(--ink)}
+.crumb .ic{width:14px;height:14px}
+:host{--hoc:#D61F2A}
+
+.hero2{padding-top:24px}.hero2 h1{max-width:760px}.hero2 .lead{max-width:640px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:var(--pill);background:var(--tile);box-shadow:var(--sh);font-weight:700;color:var(--ink);font-size:15px}
+.pill .ic{width:20px;height:20px}
+.dlv{margin-top:14px;padding:14px 16px;border-radius:var(--ri);background:#E6FAFD;border:1.5px solid var(--cta);color:var(--ink);line-height:1.7}
+.vid{margin-top:22px;border-radius:var(--r);overflow:hidden;background:var(--ink);box-shadow:var(--sh)}
+.vid video{width:100%;height:auto;aspect-ratio:16/9;background:#022c3f}
+.vid .vc{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--tile);color:var(--text);font-size:15px}
+.vid .vc a{font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.kgrid{display:grid;gap:var(--gap);margin-top:8px}
+@media (min-width:760px){.kgrid{grid-template-columns:1fr 1fr}}
+.klist{display:grid;gap:6px;margin-top:12px}
+.klist li{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:10px;padding:8px 10px;background:var(--well);border-radius:12px;font-size:15px;min-height:44px}
+.klist li b.n{display:grid;place-items:center;min-width:36px;height:32px;padding:0 6px;border-radius:10px;background:var(--brand);color:#fff;font-size:14px}
+.klist li .c{font-weight:700;color:var(--ink);white-space:nowrap}
+.tile h3{margin:0}
+.must{display:grid;gap:10px;margin-top:6px}
+@media (min-width:760px){.must{grid-template-columns:repeat(3,1fr)}}
+.must .tile{display:flex;gap:12px;align-items:flex-start}
+.must .tile .ic{width:30px;height:30px;color:var(--ink);flex:none}
+.must b{display:block;color:var(--ink);font-size:18px;margin-bottom:2px}
+.pnav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 12px;background:rgba(244,247,251,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:28px}
+.pnav::-webkit-scrollbar{display:none}
+.pnav a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:var(--pill);background:var(--tile);box-shadow:inset 0 0 0 1.5px #C5D0DE;color:var(--ink);font-weight:700;font-size:14.5px;white-space:nowrap}
+.pnav a i{width:10px;height:10px;border-radius:50%;display:block}
+.ph-title{display:flex;align-items:center;gap:10px;margin:34px 0 14px}
+.ph-title i{width:14px;height:14px;border-radius:50%}
+.ph-title span{color:var(--muted);font-size:var(--fs-s)}
+.steps{display:grid;gap:var(--gap)}
+@media (min-width:900px){.steps{grid-template-columns:1fr 1fr}}
+.step{padding:0;overflow:hidden;scroll-margin-top:70px}
+.step .top2{display:flex;flex-wrap:wrap;gap:6px;padding:16px 16px 0}
+.chip{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:var(--pill);font-size:13px;background:var(--well);color:var(--ink)}
+.chip.nn{background:var(--brand);color:#fff;font-weight:700}
+.chip.fg{background:#E6FAFD;color:var(--ink);font-weight:700}
+.step h3{padding:10px 16px 0;font-size:21px}
+.step .ill{margin:12px 12px 0;border-radius:var(--ri);overflow:hidden;background:#EAF8FC;aspect-ratio:4/3}
+.step .ill img{width:100%;height:100%;display:block}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 12px 0}
+.ba figure{position:relative;border-radius:12px;overflow:hidden;background:#EAF8FC}
+.ba img{width:100%;height:auto;display:block}
+.ba figcaption{position:absolute;top:6px;inset-inline-start:6px;background:var(--brand);color:#fff;font-size:12.5px;font-weight:700;border-radius:var(--pill);padding:1px 10px}
+.step .txt{padding:14px 16px 0;display:grid;gap:8px}
+.step .txt p{font-size:16.5px;line-height:1.75}
+.p{display:inline-block;background:var(--brand);color:#fff;border-radius:7px;font-size:13px;line-height:1.5;padding:0 6px;margin:0 2px;font-weight:700}
+.step .pr{padding:12px 16px 0;display:flex;flex-wrap:wrap;gap:6px}
+.step .pr span{background:var(--well);border-radius:10px;font-size:13.5px;padding:5px 10px;color:var(--ink)}
+.step .pr b{color:var(--ink)}
+.bnote{margin:12px 16px 0;font-size:14.5px;color:var(--muted)}
+.tip{margin:12px 12px 0;background:#E6FAFD;border:1.5px solid var(--cta);border-radius:14px;padding:10px 12px;font-size:14.5px;color:var(--ink);line-height:1.6}
+.warn{margin:12px 12px 0;background:#FFF1F2;border:2px solid var(--hoc);border-radius:14px;padding:10px 14px;color:#7A0F17;font-weight:700;line-height:1.7}
+.warn ul{margin-top:4px;padding-inline-start:18px;list-style:disc;font-weight:400}
+.step .fin{height:16px}
+.done{margin-top:var(--sec)}
+.done .tile{text-align:center;padding:32px var(--pad)}
+.done h2{margin-bottom:10px}
+.done .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.foot{margin:var(--sec) 0 40px;text-align:center;color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+</style><div class="akroot">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15.5 14.2c3 0 5.5 1.8 5.5 4.8"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L9 22l-3-3L16.5 8.5a4 4 0 0 0-2-2z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.3 19.7l1.1-3.6A8.5 8.5 0 1 1 8 18.9z"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3"/></symbol>
+</svg>
+<header class="top"><div class="in">
+<a class="brand" href="https://alkasserloob.com/" aria-label="متجر ALKASSER LOOB، الصفحة الرئيسية"><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/img/logo.webp" width="117" height="44" alt="ALKASSER LOOB"></a>
+<nav class="tnav" aria-label="روابط"><a href="?" data-ak-home="1">صفحة الطاولة</a><a href="https://alkasserloob.com/4-in-1-game-table/c529136902">قسم 4 في 1</a></nav>
+<a class="tall" href="?" data-ak-home="1">صفحة الطاولة<svg class="ic"><use href="#i-chev"/></svg></a>
+</div></header>
+<main>
+<section class="hero2 wrap" aria-labelledby="h1">
+<nav class="crumb" aria-label="مسار التصفح"><a href="https://alkasserloob.com/">المتجر</a><svg class="ic"><use href="#i-chev"/></svg><a href="?" data-ak-home="1">طاولة 4 في 1</a><svg class="ic"><use href="#i-chev"/></svg><span>دليل التركيب</span></nav>
+<span class="eye">دليل التركيب</span>
+<h1 id="h1">تركيب طاولة 4 في 1 من الصفر، خطوة بخطوة</h1>
+<p class="lead">رسومات ملوّنة لكل خطوة، بأرقام القطع نفسها اللي في ورقة الكتالوج اللي مع الطاولة. القطعة الجديدة في كل خطوة بإطار فيروزي، والقطع اللي ركّبتها قبل بالرمادي الفاتح.</p>
+<div class="pills"><span class="pill"><svg class="ic"><use href="#i-user"/></svg>تحتاج شخصين</span><span class="pill"><svg class="ic"><use href="#i-box"/></svg>الطاولة توصلك مفككة بالكامل</span><span class="pill"><svg class="ic"><use href="#i-tool"/></svg>المفتاحين اللي معها يكفون</span></div>
+<p class="dlv"><b>في الرياض وجدة ومكة والطائف فريقنا يركّبها لك مجاناً.</b> باقي المملكة: الطاولة معها كتالوج تركيب، ولو احتجت شرح تواصل معنا ونشرح لك.</p>
+<div class="vid"><video controls preload="none" playsinline poster="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/img/install_poster.webp" width="1280" height="720"><source src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/img/install_wide.mp4" type="video/mp4"></video><div class="vc"><span>فيديو مرسوم لخطوات التركيب كلها</span><a href="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/img/install_vertical.mp4">فيديو طولي للجوال</a></div></div>
+</section>
+
+<section class="sec wrap" id="before" aria-labelledby="h-before">
+<div class="sh"><span class="eye">قبل ما تبدأ</span><h2 id="h-before">افرد القطع وعدّها، وجهّز شخص معك</h2><p class="lead">كل القطع توصل مفككة، ولا قطعة مركّبة. افردها وعدّها مع هالقوائم قبل ما تبدأ.</p></div>
+<div class="must">
+<div class="tile"><svg class="ic"><use href="#i-user"/></svg><div><b>تحتاج شخصين</b>الجنبين والإطار والسطح ثقال، ولازم يد ثانية.</div></div>
+<div class="tile"><svg class="ic"><use href="#i-box"/></svg><div><b>الطاولة توصلك مفككة بالكامل</b>نبدأ من الصفر، وكل قطعة لها رقم.</div></div>
+<div class="tile"><svg class="ic"><use href="#i-tool"/></svg><div><b>الأدوات: مفتاحين</b>المفتاح <span class="p">36</span> والمفتاح <span class="p">37</span> معها، وما تحتاج أدوات ثانية.</div></div>
+</div>
+<div class="kgrid" style="margin-top:12px">
+<div class="tile"><h3>القطع الكبيرة</h3><ul class="klist"><li><b class="n">11</b><span>الجنبين <bdi>A</bdi> و<bdi>B</bdi></span><span class="c" dir="ltr">×2</span></li><li><b class="n">12</b><span>المواسير الجانبية</span><span class="c" dir="ltr">×2</span></li><li><b class="n">13</b><span>اللوح الوسطي</span><span class="c" dir="ltr">×1</span></li><li><b class="n">14</b><span>سطح الهوكي</span><span class="c" dir="ltr">×1</span></li><li><b class="n">15</b><span>لوح التنس</span><span class="c" dir="ltr">×1</span></li><li><b class="n">16</b><span>قطعتين خشب</span><span class="c" dir="ltr">×2</span></li><li><b class="n">20</b><span>إطار السطح (جسم الطاولة، وجهه الثاني بلياردو)</span><span class="c" dir="ltr">×1</span></li><li><b class="n">21</b><span>القاعدة (رجل الجنب)</span><span class="c" dir="ltr">×2</span></li></ul></div>
+<div class="tile"><h3>الحوامل والقطع الصغيرة</h3><ul class="klist"><li><b class="n">17</b><span>علبة القرص (فوق كل جنب)</span><span class="c" dir="ltr">×2</span></li><li><b class="n">18</b><span>حامل مضارب الهوكي</span><span class="c" dir="ltr">×1</span></li><li><b class="n">19</b><span>حامل الكور (3 صفوف)</span><span class="c" dir="ltr">×1</span></li><li><b class="n">22</b><span>الكعوب</span><span class="c" dir="ltr">×4</span></li><li><b class="n">32</b><span>مساند صغيرة</span><span class="c" dir="ltr">×12</span></li><li><b class="n">33</b><span>مشبك الشبكة مع عموده</span><span class="c" dir="ltr">×2</span></li><li><b class="n">34</b><span>الأقفال</span><span class="c" dir="ltr">×4</span></li><li><b class="n">35</b><span>ماسكات العصي</span><span class="c" dir="ltr">×2</span></li><li><b class="n">10</b><span>محوّل الكهرباء</span><span class="c" dir="ltr">×1</span></li></ul></div>
+<div class="tile"><h3>البراغي</h3><ul class="klist"><li><b class="n">1</b><span>برغي كبير 20×90 مم</span><span class="c" dir="ltr">×2</span></li><li><b class="n">2</b><span>وردة M20</span><span class="c" dir="ltr">×2</span></li><li><b class="n">3</b><span>صامولة M20</span><span class="c" dir="ltr">×2</span></li><li><b class="n">4</b><span>برغي 8×55 مم</span><span class="c" dir="ltr">×14</span></li><li><b class="n">5</b><span>وردة M8</span><span class="c" dir="ltr">×14</span></li><li><b class="n">6</b><span>برغي 3.5×45 مم</span><span class="c" dir="ltr">×4</span></li><li><b class="n">7</b><span>برغي 3.5×12 مم</span><span class="c" dir="ltr">×19</span></li><li><b class="n">8</b><span>برغي 3.5×35 مم</span><span class="c" dir="ltr">×20</span></li><li><b class="n">9</b><span>برغي 4×16 مم</span><span class="c" dir="ltr">×16</span></li></ul></div>
+<div class="tile"><h3>الملحقات</h3><p class="small" style="margin-top:6px">الفرشاة <span class="p">25</span> والطباشير <span class="p">27</span> وطقم التنس <span class="p">30</span> ما لها مكان تركيب، بس تأكد إنها موجودة. والباقي يتركّب في الخطوات.</p><ul class="klist"><li><b class="n">23</b><span>المثلث</span><span class="c" dir="ltr">×1</span></li><li><b class="n">24</b><span>طقم الكور</span><span class="c" dir="ltr">×1</span></li><li><b class="n">25</b><span>فرشاة</span><span class="c" dir="ltr">×1</span></li><li><b class="n">26</b><span>العصي</span><span class="c" dir="ltr">×2</span></li><li><b class="n">27</b><span>الطباشير</span><span class="c" dir="ltr">×2</span></li><li><b class="n">28</b><span>قرص الهوكي</span><span class="c" dir="ltr">×2</span></li><li><b class="n">29</b><span>مضارب الهوكي</span><span class="c" dir="ltr">×2</span></li><li><b class="n">30</b><span>طقم التنس (مضربين وكرات)</span><span class="c" dir="ltr">×1</span></li><li><b class="n">31</b><span>الشبكة</span><span class="c" dir="ltr">×1</span></li></ul></div>
+</div>
+</section>
+
+<section class="wrap" aria-label="خطوات التركيب">
+<nav class="pnav" aria-label="مراحل التركيب"><a href="#ph1"><i style="background:#38BDF8"></i>1. الهيكل</a><a href="#ph2"><i style="background:#F59E0B"></i>2. الإطار والهوكي</a><a href="#ph3"><i style="background:#22C55E"></i>3. الحوامل</a><a href="#ph4"><i style="background:#8B5CF6"></i>4. الكهرباء والتنس</a></nav>
+<div class="ph-title" id="ph1"><i style="background:#38BDF8"></i><h2 style="font-size:26px">المرحلة 1: الهيكل</h2><span>الجنبين والأرجل والمواسير</span></div><div class="steps"><article class="tile step" id="s1" style="border-top:5px solid #E0F2FE" aria-labelledby="t1">
+<div class="top2"><span class="chip nn">الخطوة 1 من 19</span><span class="chip">الهيكل</span><span class="chip fg">من الكتالوج: FIG 1</span></div>
+<h3 id="t1">ركّب الأقفال الأربعة على الجنبين</h3>
+<div class="ill"><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/svg/step01.svg" width="560" height="420" alt="جنب الطاولة مقلوب وقفلين ينركبون على وجهه بأربعة براغي لكل قفل" loading="lazy" decoding="async"></div>
+<div class="ba"><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s01_before.webp" width="420" height="315" alt="" loading="lazy"><figcaption>قبل</figcaption></figure><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s01_after.webp" width="420" height="315" alt="" loading="lazy"><figcaption>بعد</figcaption></figure></div>
+<div class="txt"><p>ركّب قفلين <span class="p">34</span> في كل جنب، في الفتحتين الطوليتين.</p><p>ثبّت كل قفل بـ4 براغي <span class="p">9</span>، وخلّ الأقفال كلها مقفولة (الذراع داخل الفتحة).</p></div>
+<div class="pr"><span><b>34</b> قفل <bdi>×4</bdi></span><span><b>9</b> برغي 4×16 مم <bdi>×16</bdi></span></div><p class="bnote">الرسمة تبيّن جنب واحد: سوّ نفس الشي في الجنب الثاني، والمجموع 4 أقفال و16 برغي.</p><div class="tip">الكتالوج يقول: تأكد إن الأقفال مركّبة ومقفولة أول شي.</div><div class="fin"></div></article><article class="tile step" id="s2" style="border-top:5px solid #E0F2FE" aria-labelledby="t2">
+<div class="top2"><span class="chip nn">الخطوة 2 من 19</span><span class="chip">الهيكل</span><span class="chip fg">من الكتالوج: FIG 1</span></div>
+<h3 id="t2">ركّب قاعدة الأرجل تحت الجنبين</h3>
+<div class="ill"><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/svg/step02.svg" width="560" height="420" alt="القاعدة تنزل على الطرف العريض للجنب المقلوب وتتثبت بثلاثة براغي" loading="lazy" decoding="async"></div>
+<div class="ba"><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s02_before.webp" width="420" height="315" alt="" loading="lazy"><figcaption>قبل</figcaption></figure><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s02_after.webp" width="420" height="315" alt="" loading="lazy"><figcaption>بعد</figcaption></figure></div>
+<div class="txt"><p>الجنب ينحط مقلوب: ركّب القاعدة <span class="p">21</span> على الطرف العريض بـ3 براغي <span class="p">4</span>، وتحت راس كل برغي وردة <span class="p">5</span>.</p><p>سوّ نفس الشي في الجنب الثاني.</p></div>
+<div class="pr"><span><b>21</b> القاعدة (رجل الجنب) <bdi>×2</bdi></span><span><b>4</b> برغي 8×55 مم <bdi>×6</bdi></span><span><b>5</b> وردة M8 <bdi>×6</bdi></span></div><p class="bnote">لكل جنب: قاعدة، و3 براغي مع 3 وردات. مجموع الجنبين: 6 براغي (4).</p><div class="fin"></div></article><article class="tile step" id="s3" style="border-top:5px solid #E0F2FE" aria-labelledby="t3">
+<div class="top2"><span class="chip nn">الخطوة 3 من 19</span><span class="chip">الهيكل</span><span class="chip fg">من الكتالوج: FIG 1</span></div>
+<h3 id="t3">لف الكعوب في القاعدة</h3>
+<div class="ill"><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/svg/step03.svg" width="560" height="420" alt="كعبين يلفّان في طرفي القاعدة ثم يوقف الجنب على أرجله" loading="lazy" decoding="async"></div>
+<div class="ba"><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s03_before.webp" width="420" height="315" alt="" loading="lazy"><figcaption>قبل</figcaption></figure><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s03_after.webp" width="420" height="315" alt="" loading="lazy"><figcaption>بعد</figcaption></figure></div>
+<div class="txt"><p>لف الكعبين <span class="p">22</span> في طرفي القاعدة <span class="p">21</span>.</p><p>وبعدها وقّف الجنب على أرجله. سوّ نفس الشي في الجنب الثاني.</p></div>
+<div class="pr"><span><b>22</b> الكعوب <bdi>×4</bdi></span></div><p class="bnote">كعبين لكل جنب، والمجموع 4 كعوب (22).</p><div class="fin"></div></article><article class="tile step" id="s4" style="border-top:5px solid #E0F2FE" aria-labelledby="t4">
+<div class="top2"><span class="chip nn">الخطوة 4 من 19</span><span class="chip">الهيكل</span><span class="chip fg">من الكتالوج: FIG 1</span></div>
+<h3 id="t4">ركّب المواسير الجانبية بين الجنبين</h3>
+<div class="ill"><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/svg/step04.svg" width="560" height="420" alt="ماسورتين تنزلان بين الجنبين وتتثبتان من برّا الجنب" loading="lazy" decoding="async"></div>
+<div class="ba"><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s04_before.webp" width="420" height="315" alt="" loading="lazy"><figcaption>قبل</figcaption></figure><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s04_after.webp" width="420" height="315" alt="" loading="lazy"><figcaption>بعد</figcaption></figure></div>
+<div class="txt"><p>وقّف الجنبين قدام بعض والأقفال لبرّا، وحط الماسورتين <span class="p">12</span> قدّام وورا في الأسفل.</p><p>ثبّت كل طرف ببرغيين <span class="p">4</span> مع وردتين <span class="p">5</span> من برّا الجنب: 8 براغي بالمجموع.</p></div>
+<div class="pr"><span><b>12</b> المواسير الجانبية <bdi>×2</bdi></span><span><b>4</b> برغي 8×55 مم <bdi>×8</bdi></span><span><b>5</b> وردة M8 <bdi>×8</bdi></span></div><p class="bnote">4 أطراف × برغيين = 8 براغي (4)، وتحت كل برغي وردة (5).</p><div class="fin"></div></article><article class="tile step" id="s5" style="border-top:5px solid #E0F2FE" aria-labelledby="t5">
+<div class="top2"><span class="chip nn">الخطوة 5 من 19</span><span class="chip">الهيكل</span><span class="chip fg">من الكتالوج: FIG 1</span></div>
+<h3 id="t5">ركّب اللوح الوسطي</h3>
+<div class="ill"><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/svg/step05.svg" width="560" height="420" alt="لوح خشب ينزل بالعرض بين الماسورتين ويتثبت بالبراغي" loading="lazy" decoding="async"></div>
+<div class="ba"><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s05_before.webp" width="420" height="315" alt="" loading="lazy"><figcaption>قبل</figcaption></figure><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s05_after.webp" width="420" height="315" alt="" loading="lazy"><figcaption>بعد</figcaption></figure></div>
+<div class="txt"><p>حط اللوح <span class="p">13</span> بالعرض بين الماسورتين، في النص.</p><p>ثبّته ببرغيين <span class="p">6</span> من كل ماسورة: 4 براغي.</p></div>
+<div class="pr"><span><b>13</b> اللوح الوسطي <bdi>×1</bdi></span><span><b>6</b> برغي 3.5×45 مم <bdi>×4</bdi></span></div><p class="bnote">المجموع 4 براغي (6).</p><div class="fin"></div></article></div><div class="ph-title" id="ph2"><i style="background:#F59E0B"></i><h2 style="font-size:26px">المرحلة 2: الإطار والهوكي</h2><span>الإطار والمفصلة والأسلاك</span></div><div class="steps"><article class="tile step" id="s6" style="border-top:5px solid #FEF3C7" aria-labelledby="t6">
+<div class="top2"><span class="chip nn">الخطوة 6 من 19</span><span class="chip">الإطار والهوكي</span><span class="chip fg">من الكتالوج: FIG 2</span></div>
+<h3 id="t6">نزّل إطار السطح على الأقفال</h3>
+<div class="ill"><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/svg/step06.svg" width="560" height="420" alt="الإطار الخشبي ينزل من فوق بين الجنبين ويرتكز على الأقفال" loading="lazy" decoding="async"></div>
+<div class="ba"><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s06_before.webp" width="420" height="315" alt="" loading="lazy"><figcaption>قبل</figcaption></figure><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s06_after.webp" width="420" height="315" alt="" loading="lazy"><figcaption>بعد</figcaption></figure></div>
+<div class="txt"><p>تأكد إن الأقفال الأربعة <span class="p">34</span> مقفولة.</p><p>نزّل الإطار <span class="p">20</span> بين الجنبين، والجهة المفتوحة بالشبكة الخشبية لفوق، وخلّه يرتكز على الأقفال الأربعة.</p></div>
+<div class="pr"><span><b>20</b> إطار السطح <bdi>×1</bdi></span><span><b>34</b> الأقفال (مركّبة) <bdi>×4</bdi></span></div><div class="tip">هذا جسم الطاولة. وجهه الثاني بلياردو.</div><div class="fin"></div></article><article class="tile step" id="s7" style="border-top:5px solid #FEF3C7" aria-labelledby="t7">
+<div class="top2"><span class="chip nn">الخطوة 7 من 19</span><span class="chip">الإطار والهوكي</span><span class="chip fg">من الكتالوج: FIG 2</span></div>
+<h3 id="t7">شدّ براغي المفصلة</h3>
+<div class="ill"><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/svg/step07.svg" width="560" height="420" alt="برغي المفصلة يدخل من داخل الإطار والصامولة تنركب من برّا الجنب" loading="lazy" decoding="async"></div>
+<div class="ba"><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s07_before.webp" width="420" height="315" alt="" loading="lazy"><figcaption>قبل</figcaption></figure><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s07_after.webp" width="420" height="315" alt="" loading="lazy"><figcaption>بعد</figcaption></figure></div>
+<div class="txt"><p>من داخل الإطار دخّل البرغي <span class="p">1</span> والوردة <span class="p">2</span> في الفتحة اللي بطرف الإطار.</p><p>من برّا الجنب ركّب الصامولة <span class="p">3</span> وشدّها بالمفتاح، وسوّ نفس الشي في الجنب الثاني.</p></div>
+<div class="pr"><span><b>1</b> برغي كبير 20×90 مم <bdi>×2</bdi></span><span><b>2</b> وردة M20 <bdi>×2</bdi></span><span><b>3</b> صامولة M20 <bdi>×2</bdi></span><span><b>36</b> مفتاح <bdi>×1</bdi></span><span><b>37</b> مفتاح <bdi>×1</bdi></span></div><p class="bnote">برغي ووردة وصامولة لكل جنب. استخدم المفتاحين اللي معها (36 و37).</p><div class="tip">هذي المفصلة اللي يدور عليها السطح.</div><div class="fin"></div></article><article class="tile step" id="s8" style="border-top:5px solid #FEF3C7" aria-labelledby="t8">
+<div class="top2"><span class="chip nn">الخطوة 8 من 19</span><span class="chip">الإطار والهوكي</span><span class="chip fg">من الكتالوج: FIG 3</span></div>
+<h3 id="t8">وصّل أسلاك الهوكي</h3>
+<div class="ill"><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/svg/step08.svg" width="560" height="420" alt="خمسة أسلاك ملوّنة تتوصل بمداخل صندوق التحكم تحت سطح الهوكي المرفوع" loading="lazy" decoding="async"></div>
+<div class="ba"><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s08_before.webp" width="420" height="315" alt="" loading="lazy"><figcaption>قبل</figcaption></figure><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s08_after.webp" width="420" height="315" alt="" loading="lazy"><figcaption>بعد</figcaption></figure></div>
+<div class="txt"><p>قرّب سطح الهوكي <span class="p">14</span> فوق الإطار، ولا تنزّله للحين.</p><p>وصّل كل سلك بمدخله في صندوق التحكم: <bdi>C1</bdi> و<bdi>C2</bdi> للحساسين، و<bdi>C3</bdi> للمروحة، و<bdi>C5</bdi> للعداد، و<bdi>C6</bdi> للكهرباء.</p></div>
+<div class="pr"><span><b>14</b> سطح الهوكي <bdi>×1</bdi></span></div><p class="bnote">المروحة والحساسات والعداد وصندوق التحكم تجي مثبتة بمكانها، وأنت توصّل الأسلاك بس.</p><div class="tip"><bdi>C1</bdi> سلكه قصير، و<bdi>C2</bdi> سلكه طويل. وصّل كل سلك في المدخل اللي يحمل نفس الرمز.</div><div class="fin"></div></article><article class="tile step" id="s9" style="border-top:5px solid #FEF3C7" aria-labelledby="t9">
+<div class="top2"><span class="chip nn">الخطوة 9 من 19</span><span class="chip">الإطار والهوكي</span><span class="chip fg">من الكتالوج: FIG 3 + FIG 4</span></div>
+<h3 id="t9">نزّل سطح الهوكي وثبّته</h3>
+<div class="ill"><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/svg/step09.svg" width="560" height="420" alt="سطح الهوكي ينزل على الإطار وتتثبت براغي الجنبين الطويلين" loading="lazy" decoding="async"></div>
+<div class="ba"><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s09_before.webp" width="420" height="315" alt="" loading="lazy"><figcaption>قبل</figcaption></figure><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s09_after.webp" width="420" height="315" alt="" loading="lazy"><figcaption>بعد</figcaption></figure></div>
+<div class="txt"><p>نزّل السطح <span class="p">14</span> بمكانه في الإطار <span class="p">20</span> على اتجاه السهم.</p><p>ثبّته من الجنبين الطويلين للإطار: 6 براغي <span class="p">8</span> من كل جنب، يعني 12 برغي.</p></div>
+<div class="pr"><span><b>14</b> سطح الهوكي <bdi>×1</bdi></span><span><b>8</b> برغي 3.5×35 مم <bdi>×12</bdi></span></div><p class="bnote">12 من 20 برغي (8). الباقي 8 في الخطوتين الجايات.</p><div class="fin"></div></article><article class="tile step" id="s10" style="border-top:5px solid #FEF3C7" aria-labelledby="t10">
+<div class="top2"><span class="chip nn">الخطوة 10 من 19</span><span class="chip">الإطار والهوكي</span><span class="chip fg">من الكتالوج: FIG 5</span></div>
+<h3 id="t10">ميّل السطح لجهة وثبّت طرفيه</h3>
+<div class="ill"><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/svg/step10.svg" width="560" height="420" alt="الأقفال تنفتح والسطح يميل لجهة وتتثبت براغي الطرفين" loading="lazy" decoding="async"></div>
+<div class="ba"><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s10_before.webp" width="420" height="315" alt="" loading="lazy"><figcaption>قبل</figcaption></figure><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s10_after.webp" width="420" height="315" alt="" loading="lazy"><figcaption>بعد</figcaption></figure></div>
+<div class="txt"><p>افتح الأقفال الأربعة <span class="p">34</span>: اسحب الذراع لبرّا.</p><p>ميّل السطح على اتجاه السهم، وثبّت برغيين <span class="p">8</span> في كل طرف: 4 براغي.</p></div>
+<div class="pr"><span><b>34</b> الأقفال (تنفتح) <bdi>×4</bdi></span><span><b>8</b> برغي 3.5×35 مم <bdi>×4</bdi></span></div><p class="bnote">الحين تبان أطراف الإطار اللي كانت مخفية ورا الجنبين. 4 براغي (8).</p><div class="fin"></div></article><article class="tile step" id="s11" style="border-top:5px solid #FEF3C7" aria-labelledby="t11">
+<div class="top2"><span class="chip nn">الخطوة 11 من 19</span><span class="chip">الإطار والهوكي</span><span class="chip fg">من الكتالوج: FIG 6</span></div>
+<h3 id="t11">ميّله للجهة الثانية وثبّت</h3>
+<div class="ill"><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/svg/step11.svg" width="560" height="420" alt="السطح يميل للجهة الثانية وتتثبت براغي الطرفين ثم يستوي" loading="lazy" decoding="async"></div>
+<div class="ba"><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s11_before.webp" width="420" height="315" alt="" loading="lazy"><figcaption>قبل</figcaption></figure><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s11_after.webp" width="420" height="315" alt="" loading="lazy"><figcaption>بعد</figcaption></figure></div>
+<div class="txt"><p>ميّل السطح للجهة الثانية، وثبّت برغيين <span class="p">8</span> في كل طرف: 4 براغي.</p><p>بعدها سوّ السطح مستوي، وخلّ الأقفال مفتوحة للخطوة الجاية.</p></div>
+<div class="pr"><span><b>8</b> برغي 3.5×35 مم <bdi>×4</bdi></span></div><p class="bnote">مجموع براغي (8): 12 + 4 + 4 = 20، نفس العدد في الجدول.</p><div class="fin"></div></article><article class="tile step" id="s12" style="border-top:5px solid #FEF3C7" aria-labelledby="t12">
+<div class="top2"><span class="chip nn">الخطوة 12 من 19</span><span class="chip">الإطار والهوكي</span><span class="chip fg">من الكتالوج: FIG 6</span></div>
+<h3 id="t12">اقفل الأقفال الأربعة</h3>
+<div class="ill"><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/svg/step12.svg" width="560" height="420" alt="الأقفال الأربعة تتقفل والسطح مستوي عليها" loading="lazy" decoding="async"></div>
+<div class="ba"><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s12_before.webp" width="420" height="315" alt="" loading="lazy"><figcaption>قبل</figcaption></figure><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s12_after.webp" width="420" height="315" alt="" loading="lazy"><figcaption>بعد</figcaption></figure></div>
+<div class="txt"><p>اقفل الأقفال الأربعة <span class="p">34</span>: حط الذراع داخل الفتحة في كل قفل.</p><p>تأكد إن السطح مستوي ومرتكز على الأقفال كلها.</p></div>
+<div class="pr"><span><b>34</b> الأقفال (تتقفل) <bdi>×4</bdi></span></div><div class="fin"></div></article></div><div class="ph-title" id="ph3"><i style="background:#22C55E"></i><h2 style="font-size:26px">المرحلة 3: الحوامل</h2><span>علبة القرص والمضارب والكور</span></div><div class="steps"><article class="tile step" id="s13" style="border-top:5px solid #DCFCE7" aria-labelledby="t13">
+<div class="top2"><span class="chip nn">الخطوة 13 من 19</span><span class="chip">الحوامل</span><span class="chip fg">من الكتالوج: FIG 8</span></div>
+<h3 id="t13">حوامل الجنب الأول (<bdi>A</bdi>)</h3>
+<div class="ill"><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/svg/step13.svg" width="560" height="420" alt="علبة القرص وحامل المضارب ينركبان على الجنب الأول بالبراغي الصغيرة" loading="lazy" decoding="async"></div>
+<div class="ba"><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s13_before.webp" width="420" height="315" alt="" loading="lazy"><figcaption>قبل</figcaption></figure><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s13_after.webp" width="420" height="315" alt="" loading="lazy"><figcaption>بعد</figcaption></figure></div>
+<div class="txt"><p>ركّب علبة القرص <span class="p">17</span> فوق الجنب بين القفلين: برغيين <span class="p">7</span> من فوق وبرغيين من الجنب.</p><p>وتحتها حامل المضارب <span class="p">18</span> بـ4 براغي <span class="p">7</span>، وبعدها حط المضارب <span class="p">29</span> والقرص <span class="p">28</span> بمكانها.</p></div>
+<div class="pr"><span><b>17</b> علبة القرص <bdi>×1</bdi></span><span><b>18</b> حامل مضارب الهوكي <bdi>×1</bdi></span><span><b>7</b> برغي 3.5×12 مم <bdi>×8</bdi></span><span><b>29</b> مضارب الهوكي <bdi>×2</bdi></span><span><b>28</b> قرص الهوكي <bdi>×2</bdi></span></div><p class="bnote">8 براغي (7) في هذا الجنب.</p><div class="fin"></div></article><article class="tile step" id="s14" style="border-top:5px solid #DCFCE7" aria-labelledby="t14">
+<div class="top2"><span class="chip nn">الخطوة 14 من 19</span><span class="chip">الحوامل</span><span class="chip fg">من الكتالوج: FIG 7</span></div>
+<h3 id="t14">حوامل الجنب الثاني (<bdi>B</bdi>)</h3>
+<div class="ill"><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/svg/step14.svg" width="560" height="420" alt="علبة القرص وحامل الكور ينركبان على الجنب الثاني ثم تنحط الكور والمثلث" loading="lazy" decoding="async"></div>
+<div class="ba"><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s14_before.webp" width="420" height="315" alt="" loading="lazy"><figcaption>قبل</figcaption></figure><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s14_after.webp" width="420" height="315" alt="" loading="lazy"><figcaption>بعد</figcaption></figure></div>
+<div class="txt"><p>ركّب علبة القرص <span class="p">17</span> فوق الجنب <bdi>B</bdi> بالبراغي <span class="p">7</span>.</p><p>وتحتها حامل الكور <span class="p">19</span> بالبراغي <span class="p">7</span>، وبعدها حط الكور <span class="p">24</span> في الحامل والمثلث <span class="p">23</span> تحته.</p></div>
+<div class="pr"><span><b>17</b> علبة القرص <bdi>×1</bdi></span><span><b>19</b> حامل الكور <bdi>×1</bdi></span><span><b>7</b> برغي 3.5×12 مم</span><span><b>24</b> طقم الكور <bdi>×1</bdi></span><span><b>23</b> المثلث <bdi>×1</bdi></span></div><p class="bnote">ركّب بالبراغي (7) حسب FIG 7، وإذا فضل منها شي فهو احتياط.</p><div class="fin"></div></article><article class="tile step" id="s15" style="border-top:5px solid #DCFCE7" aria-labelledby="t15">
+<div class="top2"><span class="chip nn">الخطوة 15 من 19</span><span class="chip">الحوامل</span><span class="chip fg">من الكتالوج: FIG 8 + FIG 9</span></div>
+<h3 id="t15">ركّب ماسكات العصي</h3>
+<div class="ill"><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/svg/step15.svg" width="560" height="420" alt="ماسكتين تنركبان على الماسورة وتنحط العصي فيهما" loading="lazy" decoding="async"></div>
+<div class="ba"><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s15_before.webp" width="420" height="315" alt="" loading="lazy"><figcaption>قبل</figcaption></figure><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s15_after.webp" width="420" height="315" alt="" loading="lazy"><figcaption>بعد</figcaption></figure></div>
+<div class="txt"><p>ركّب الماسكتين <span class="p">35</span> على الماسورة <span class="p">12</span>.</p><p>وحط العصي <span class="p">26</span> فيها.</p></div>
+<div class="pr"><span><b>35</b> ماسكات العصي <bdi>×2</bdi></span><span><b>26</b> العصي <bdi>×2</bdi></span></div><div class="fin"></div></article></div><div class="ph-title" id="ph4"><i style="background:#8B5CF6"></i><h2 style="font-size:26px">المرحلة 4: الكهرباء والتنس</h2><span>المحوّل ولوح التنس والشبكة</span></div><div class="steps"><article class="tile step" id="s16" style="border-top:5px solid #EDE9FE" aria-labelledby="t16">
+<div class="top2"><span class="chip nn">الخطوة 16 من 19</span><span class="chip">الكهرباء والتنس</span><span class="chip fg">من الكتالوج: FIG 9</span></div>
+<h3 id="t16">وصّل الكهرباء للهوكي</h3>
+<div class="ill"><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/svg/step16.svg" width="560" height="420" alt="محوّل الكهرباء يتوصل بالمدخل جنب صندوق التحكم" loading="lazy" decoding="async"></div>
+<div class="ba"><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s16_before.webp" width="420" height="315" alt="" loading="lazy"><figcaption>قبل</figcaption></figure><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s16_after.webp" width="420" height="315" alt="" loading="lazy"><figcaption>بعد</figcaption></figure></div>
+<div class="txt"><p>وصّل المحوّل <span class="p">10</span> في المدخل اللي على جنب الإطار، جنب صندوق التحكم.</p><p>شغّل العداد بزر التشغيل، واختر وقت اللعب بالأسهم: 3 أو 5 أو 7 أو 10 دقائق، أو «شد الحبل» لين 11 هدف، أو لعب حر. واضغط ▶‖ عشان تبدأ.</p></div>
+<div class="pr"><span><b>10</b> محوّل الكهرباء <bdi>×1</bdi></span></div><div class="warn">⚠ تنبيه من الكتالوج<ul><li>افصل السلك قبل ما تقلب الطاولة.</li><li>افصله بعد ما تخلص اللعب.</li><li>لا تخلي السلك في طريق أحد يتعثر فيه.</li></ul></div><div class="fin"></div></article><article class="tile step" id="s17" style="border-top:5px solid #EDE9FE" aria-labelledby="t17">
+<div class="top2"><span class="chip nn">الخطوة 17 من 19</span><span class="chip">الكهرباء والتنس</span><span class="chip fg">من الكتالوج: FIG 10</span></div>
+<h3 id="t17">حط لوح التنس</h3>
+<div class="ill"><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/svg/step17.svg" width="560" height="420" alt="اثنا عشر مسند صغير على حافة الهوكي وبعدها ينزل لوح التنس فوقها" loading="lazy" decoding="async"></div>
+<div class="ba"><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s17_before.webp" width="420" height="315" alt="" loading="lazy"><figcaption>قبل</figcaption></figure><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s17_after.webp" width="420" height="315" alt="" loading="lazy"><figcaption>بعد</figcaption></figure></div>
+<div class="txt"><p>حط المساند الصغيرة <span class="p">32</span> على حافة سطح الهوكي في أماكنها الـ12 حوالين الحافة.</p><p>نزّل لوح التنس <span class="p">15</span> فوقها.</p></div>
+<div class="pr"><span><b>32</b> مساند صغيرة <bdi>×12</bdi></span><span><b>15</b> لوح التنس <bdi>×1</bdi></span></div><div class="fin"></div></article><article class="tile step" id="s18" style="border-top:5px solid #EDE9FE" aria-labelledby="t18">
+<div class="top2"><span class="chip nn">الخطوة 18 من 19</span><span class="chip">الكهرباء والتنس</span><span class="chip fg">من الكتالوج: FIG 10</span></div>
+<h3 id="t18">ركّب الشبكة</h3>
+<div class="ill"><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/svg/step18.svg" width="560" height="420" alt="مشبكين على طرفي اللوح بعمودين والشبكة بينهما" loading="lazy" decoding="async"></div>
+<div class="ba"><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s18_before.webp" width="420" height="315" alt="" loading="lazy"><figcaption>قبل</figcaption></figure><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s18_after.webp" width="420" height="315" alt="" loading="lazy"><figcaption>بعد</figcaption></figure></div>
+<div class="txt"><p>ركّب قاعدة المشبك <span class="p">33</span> على طرف اللوح من النص، وشدّ برغيها من تحت، ولف العمود فوق القاعدة.</p><p>سوّها في الطرف الثاني، وركّب الشبكة <span class="p">31</span> بين العمودين.</p></div>
+<div class="pr"><span><b>33</b> مشبك الشبكة مع عموده <bdi>×2</bdi></span><span><b>31</b> الشبكة <bdi>×1</bdi></span></div><div class="fin"></div></article><article class="tile step" id="s19" style="border-top:5px solid #EDE9FE" aria-labelledby="t19">
+<div class="top2"><span class="chip nn">الخطوة 19 من 19</span><span class="chip">الكهرباء والتنس</span><span class="chip fg">من الكتالوج: FIG 11</span></div>
+<h3 id="t19">وجه البلياردو (الوجه الثاني للإطار): حط القطعتين الخشب (16) ثم لوح التنس (15)</h3>
+<div class="ill"><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/svg/step19.svg" width="560" height="420" alt="قطعتين خشب موازيتين على وجه البلياردو ولوح التنس مع الشبكة فوقهما" loading="lazy" decoding="async"></div>
+<div class="ba"><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s19_before.webp" width="420" height="315" alt="" loading="lazy"><figcaption>قبل</figcaption></figure><figure><img src="https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/guide/img/s19_after.webp" width="420" height="315" alt="" loading="lazy"><figcaption>بعد</figcaption></figure></div>
+<div class="txt"><p>حط القطعتين الخشب <span class="p">16</span> بشكل متوازي، بالطول.</p><p>وفوقهم لوح التنس <span class="p">15</span> مع الشبكة.</p></div>
+<div class="pr"><span><b>16</b> قطعتين خشب <bdi>×2</bdi></span><span><b>15</b> لوح التنس <bdi>×1</bdi></span></div><div class="fin"></div></article></div>
+</section>
+
+<section class="done wrap" aria-labelledby="h-done"><div class="tile"><h2 id="h-done">كذا خلصت، وطاولتك جاهزة</h2><p class="lead">لو وقفت عند أي خطوة، صوّرها لنا وأرسلها، ونشرحها لك.</p><div class="btns"><a class="btn sec2" href="https://wa.me/966598060796?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AA%D8%B1%D9%83%D9%8A%D8%A8%20%D8%B7%D8%A7%D9%88%D9%84%D8%A9%204%20%D9%81%D9%8A%201."><svg class="ic"><use href="#i-chat"/></svg>تواصل معنا على الواتساب</a><a class="btn buy" href="https://alkasserloob.com/4-in-1-game-table/c529136902">شوف طاولة 4 في 1 في المتجر</a></div></div></section>
+<p class="foot wrap">صنع بإتقان على منصة سلة · ALKASSER LOOB</p>
+</main>
+</div>
