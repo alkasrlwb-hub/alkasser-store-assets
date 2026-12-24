@@ -53,6 +53,8 @@
       var vis = window.__AK_VISN__ ? window.__AK_VISN__() : real;
       // الجولة 17: صفحة البحث دايم نعرض عدد الظاهر بعد ما تخلص الصفحات (نتايج عالم ثاني كانت تبقى «أكثر من 15» مع 19 منتج)
       var hid = cm || vis < real || D.querySelector('#main-content .ak-wx') || /\/search\/?$/.test(location.pathname);
+      // اسم العدد: 1 منتج، 2 منتجين، 3-10 منتجات، 11+ منتج (fix-r6)
+      (function () { var h2 = D.getElementById('page-main-title'), s2 = h2 && h2.querySelector('span'); if (!s2) return; var x2 = s2.nextSibling, k2 = parseInt(s2.textContent, 10); if (!x2 || x2.nodeType !== 3 || !/منتج/.test(x2.textContent) || !(k2 > 0)) return; var w2 = k2 === 2 ? ' منتجين' : (k2 >= 3 && k2 <= 10) ? ' منتجات' : ' منتج'; if (x2.textContent !== w2) x2.textContent = w2; })();
       if (!hid && title0 === null) return; // قسم ما فيه شي مخفي: العنوان الأصلي من سلة صح
       var h = D.getElementById('page-main-title'), sp = h && h.querySelector('span'); if (!sp) return;
       if (title0 === null) title0 = sp.textContent;
