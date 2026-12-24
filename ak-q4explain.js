@@ -39,7 +39,7 @@
       togBlk: 'أسود', togBrn: 'بني', brownSteps: false,
       stepsNote: 'في AK-101 لوح التنس يبقى تحت الطاولة، وتقلب بين الألعاب بدون ما تشيله.',
       dimT: 'المقاس بالضبط',
-      dims: [['210 سم', 'الطول'], ['110 سم', 'العرض'], ['81 سم', 'الارتفاع'], ['180 كجم', 'الوزن']],
+      dims: [['210 سم', 'الطول'], ['110 سم', 'العرض'], ['80 سم', 'الارتفاع'], ['180 كجم', 'الوزن']],
       dimNote: 'نفس المقاس والوزن للموديلين.',
       floor: 'ساكن في دور علوي؟ اكتب لنا رقم الدور في الملاحظات وقت الطلب.',
       roomT: 'يناسب مجلسك؟',
@@ -135,7 +135,7 @@
       h += stepList(T.stepsBlk, 'k', ' k4', false) + (T.brownSteps ? stepList(T.steps, 'b', '', true) : '');
       h += '<p class="akx-note">' + esc(T.stepsNote) + '</p></div>';
       h += '<div class="akx-two">';
-      h += '<div class="akx-sec"><h3>' + esc(T.dimT) + '</h3><figure class="akx-fig">' + img('dim', 'طاولة 4 في 1 بمقاس 210 × 110 × 81 سم') + '</figure>';
+      h += '<div class="akx-sec"><h3>' + esc(T.dimT) + '</h3><figure class="akx-fig">' + img('dim', 'طاولة 4 في 1 بمقاس 210 × 110 × 80 سم') + '</figure>';
       h += '<ul class="akx-dims">' + T.dims.map(function (d) { return '<li><b><bdi>' + esc(d[0]) + '</bdi></b><span>' + esc(d[1]) + '</span></li>'; }).join('') + '</ul>';
       h += '<p class="akx-note">' + esc(T.dimNote) + ' ' + esc(T.floor) + '</p></div>';
       h += '<div class="akx-sec akx-room"><h3>' + esc(T.roomT) + '</h3><figure class="akx-fig">' + img('room2', 'طاولة 4 في 1 من فوق في مجلس مقاسه 5 × 4 م تقريباً') + '</figure>';
