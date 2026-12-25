@@ -18,6 +18,8 @@ var IM={};
 function ld(src){return new Promise(function(r){var i=new Image();i.decoding='async';i.onload=function(){(i.decode?i.decode().catch(function(){}):Promise.resolve()).then(function(){r(i);});};i.onerror=function(){r(null);};i.src=src;});}
 var HI=(Math.min(window.devicePixelRatio||1,2)*Math.min(innerWidth,700))>760;
 var STILLS={bil:HI?'https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/img/hero_bil_hi.webp':'https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/img/hero_bil.webp',hoc:HI?'https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/img/hero_hoc_hi.webp':'https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/img/hero_hoc.webp',ten:HI?'https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/img/mode_ten_hi.webp':'https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/img/mode_ten.webp',din:HI?'https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/img/mode_din_hi.webp':'https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@ba5743ba772643a29ba8e20e98820551e67fff6d/lp4in1/v18/img/mode_din.webp'};
+/* perf4: atlases 0.8x on mobile canvases (same frames, integer cells) */
+if(!HI){(function(){function m(o,dir,c){o.atlas=o.atlas.map(function(u){return u.replace(/^.*\/img\/(flip|cyc)\//,'https://cdn.jsdelivr.net/gh/alkasrlwb-hub/alkasser-store-assets@c75edebf41263c60cfe804ba9db2f05bbbb7f7e8/lp4in1/v18/img/$1_m/');});o.cell=c;}m(CFG.flip,'flip',[522,307]);if(CFG.cycle)for(var k in CFG.cycle){if(k!=='_dur'&&CFG.cycle[k].atlas)m(CFG.cycle[k],'cyc',[572,375]);}})();}
 var SEQ={flip:CFG.flip};
 var DURX={},CKEYS=[];
 if(CFG.cycleReady){for(var k in CFG.cycle){if(k==='_dur'){DURX=CFG.cycle[k];}else{SEQ[k]=CFG.cycle[k];SEQ[k].lazy=true;CKEYS.push(k);}}}
@@ -212,7 +214,7 @@ function ui(k,local){
 var run=false,raf=0,t0=0,tNow=0,cycles=0,MAXC=2,vis=true,ready=false;
 function seg(t){for(var i=STAGES.length-1;i>=0;i--){if(t>=T0[i])return i;}return 0;}
 function redraw(){if(ready&&!run&&!routing)frame(tNow);if(sready)sdraw(true);}
-function frame(t){tNow=t;var i=seg(t),k=STAGES[i],l=t-T0[i];if(k==='flip')loadCycle();H.stage(k,l/DUR[k]);ui(k,l);}
+function frame(t){tNow=t;var i=seg(t),k=STAGES[i],l=t-T0[i];if((k==='flip'&&l>DUR.flip*.6)||(k!=='bil'&&k!=='flip'))loadCycle();H.stage(k,l/DUR[k]);ui(k,l);}
 function loop(now){if(!run)return;var t=now-t0;if(t>=CYC){cycles++;if(cycles>=MAXC){run=false;frame(0);return;}t0=now;t=0;}frame(t);raf=requestAnimationFrame(loop);}
 function play(from){if(!ready||run||RM)return;routing=false;run=true;t0=performance.now()-(from||0);raf=requestAnimationFrame(loop);}
 function stop(){run=false;cancelAnimationFrame(raf);stopRoute();}
@@ -228,7 +230,7 @@ var ROUTES={bil:{hoc:['flip'],ten:['flip','hocd','drop'],din:['flip','drop','ten
 function jump(m){
   var ti=STAGES.indexOf(m),t=T0[ti];
   if(!ready){return;}
-  stop();stopRoute();cycles=MAXC-1;H.size();
+  loadCycle();stop();stopRoute();cycles=MAXC-1;H.size();
   if(RM){frame(t+(m==='hoc'?800:(m==='din'?600:(m==='ten'?400:0))));return;}
   var i0=seg(tNow),k0=STAGES[i0],route=[],from=ENDM[k0]||k0;
   if(ENDM[k0]){route.push([i0,Math.max(0,Math.min(1,(tNow-T0[i0])/DUR[k0])),1]);}
